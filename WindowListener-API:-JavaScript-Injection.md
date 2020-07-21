@@ -14,13 +14,14 @@ function onLoad(window, wasAlreadyOpen) {
   ...
 }
 
-You can define more custom functions in this file but it must not execute anything directly. You do not need any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
-
 // called on window unload or on add-on deactivation while window is still open
 function onUnload(window, isAddOnShutDown) {
   ...
 }
 ```
+
+You can define more custom functions in this file but it must not execute anything directly. You do not need any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
+
 ## onLoad()
 
 In `onLoad()` you can load all other needed JavaScript files and inject the XUL content using the built-in `window.MozXULElement.parseXULToFragment()` function. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
