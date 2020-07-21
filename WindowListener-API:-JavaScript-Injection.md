@@ -2,7 +2,7 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad()`
 * `onUnload()`
 
-and calls `onLoad` when the window is loaded (or the add-on is being activated while the window is already open), and `onUnload` when the window is unloaded (or while the add-on is being deactivated, while the window is open).
+and calls `onLoad` when the window is loaded (or the add-on is being activated while the window is already open), and `onUnload` when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
 
 ```
