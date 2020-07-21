@@ -1,4 +1,4 @@
-**In the first parts of this guide still use Thunderbird 68 while updating the add-on. The switch to Thunderbird 78 will only be done in the very last part!**
+**The first steps of the add-on update are all carried out in Thunderbird 68. The switch to Thunderbird 78 is only in the very last part!**
 
 ## chrome.manifest
 
