@@ -2,7 +2,7 @@
 
 ## chrome.manifest
 
-First we need to check the content of `chrome.manifest`. The following entries may remain for now:
+First you need to check the content of your legacy `chrome.manifest` file. The following entries may remain for now:
 
 * content
 * locale
