@@ -86,9 +86,12 @@ messenger.WindowListener.registerChromeUrl([
 ```
 ### WindowListener.registerStartupScript()
 
-It includes a `pref()` function which does basically what the old internal function was doing. It is used when loading the old defaults file.
+_TODO_
+
+(Auto?-) Includes a `pref()` function which does basically what the old internal function was doing. It is used when loading the old defaults file.
 
 
+```
 // this is a polyfill for the old build-in pref function
 function pref(aName, aDefault) {
   let defaults = Services.prefs.getDefaultBranch("");
@@ -106,10 +109,11 @@ function pref(aName, aDefault) {
       throw new Error("Preference <" + aName + "> has an unsupported type <" + typeof aDefault + ">. Allowed are string, number and boolean.");
   }
 }
+```
 
 ### WindowListener.registerWindow()
 
-For each `style` or `overlay` entry add a call to `registerWindow()` to your `background.js` (example is taken from the QuickFolders add-on):
+For each `style` or `overlay` entry of your `chrome.manifest` file, add a call to `registerWindow()` to your background script (example is taken from the QuickFolders add-on):
 
 ```
 messenger.WindowListener.registerWindow(
@@ -117,27 +121,23 @@ messenger.WindowListener.registerWindow(
     "chrome://quickfolders/content/scripts/messenger.js");
 ```
 
-Each window (or better URL) may only be registered once and for each window only one JavaScript file may be registered. If you had multiple overlays and/or styles for the same window, you have to trigger those things from that single JavaScript file now (will be explained below).
+Each window (or better URL) may only be registered once and for each window only one JavaScript file may be registered. If you had multiple overlays and/or styles for the same window, you have to trigger those things from that single JavaScript file now.
 
 So instead of overlaying, this will register a JavaScript file, which will be loaded into the given windows and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files define the functions `onLoad()` and `onUnload()` and calls these when the window is opened (or the add-on is being activated while the window is already open) and while the window is closed (or while the add-on is being deactivated, while the window is open).
 
 ### WindowListener.startListening()
 
-The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that object is defined in the call to `startListening()`. This call actually enables the window listener and it is mandatory (example taken from QuickFolders add-on):
+The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that object is defined in the call to `startListening()`, which actually enables the window listener (example taken from QuickFolders add-on):
 
 ```
 messenger.WindowListener.startListening("QF");
 ```
 
-This has two consequences:
-* The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to the `onLoad()` function, so it can define these two variables on its own (see above example).
-* Any DOM element added to the window is living in the top window object, so any on* handler needs to include the full hierarchy (see the `oncommand` handler in the above example)
-
 ### WindowListener.registerShutdownScript()
 
 _ToDo_
 
-## Example
+## Example Script / onLoad()
 
 A complex but useful example for a JavaScript file injected into `messenger.xul` (again taken from QuickFolders add-on):
 
@@ -190,5 +190,11 @@ function onUnload(window, isAddOnShutDown) {
 In the `onLoad()` function we load all other needed JavaScript files and inject the old XUL content. We need to chunk that up into pieces and manually add it to the document using the built-in `window.MozXULElement.parseXULToFragment()` function. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string.
 
 To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the above example.
+
+Consequences of "sandboxing":
+
+* The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to the `onLoad()` function, so it can define these two variables on its own (see above example).
+* Any DOM element added to the window is living in the top window object, so any on* handler needs to include the full hierarchy (see the `oncommand` handler in the above example)
+
 
 You should either keep track of the ids of added elements or attach a unique class to all added elements, as you must clean up after yourself now: You have to remove all added elements when `onUnload()` is called.
