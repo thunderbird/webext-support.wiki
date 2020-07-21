@@ -55,7 +55,7 @@ In the background script we will need to call a few methods from the WindowListe
 Load the default values of your preferences by specifing the relative location of your default file from the root of your extension:
 
 ```
-  WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
+  messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
 ```
 
 ### WindowListener.registerChromeUrl()
