@@ -99,9 +99,7 @@ messenger.WindowListener.registerWindow(
     "chrome://quickfolders/content/scripts/messenger.js");
 ```
 
-Each window (or better URL) may only be registered *once* and for each window only one JavaScript file may be registered. If you had multiple overlays and/or styles for the same window, you have to trigger all those things from that single JavaScript file now (explained below).
-
-So instead of overlaying, this will register a JavaScript file, which will be loaded into the given windows and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement the functions `onLoad()` and `onUnload()` and calls these when the window is opened (or the add-on is being activated while the window is already open) and when the window is closed (or while the add-on is being deactivated, while the window is open).
+Each window (or better URL) may only be registered *once* and for each window only one JavaScript file may be registered. If you had multiple overlays and/or styles for the same window, you have to trigger all those things from that single JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
 
 ### WindowListener.startListening()
 
