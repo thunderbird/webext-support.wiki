@@ -9,12 +9,12 @@ and calls `onLoad` when the window is loaded (or the add-on is being activated w
 // import Services as an example
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
-// called on window load or on add-on activation while window is open
+// called on window load or on add-on activation while window is already open
 function onLoad(window, wasAlreadyOpen) {
   ...
 }
 
-// called on window unload or on add-on deactivation while window is open
+// called on window unload or on add-on deactivation while window is still open
 function onUnload(window, isAddOnShutDown) {
   ...
 }
