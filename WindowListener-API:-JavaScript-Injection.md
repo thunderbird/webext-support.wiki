@@ -21,7 +21,7 @@ function onUnload(window, isAddOnShutDown) {
 ```
 ## onLoad()
 
-In the `onLoad()` function you can load all other needed JavaScript files and inject the old XUL content using the built-in `window.MozXULElement.parseXULToFragment()` function. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+In `onLoad()` you can load all other needed JavaScript files and inject the XUL content using the built-in `window.MozXULElement.parseXULToFragment()` function. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
 To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the example below.
 
