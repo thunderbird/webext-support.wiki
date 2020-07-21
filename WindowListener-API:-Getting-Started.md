@@ -14,7 +14,7 @@ Entries like `category`, `interfaces`, `component` and `contract` have to go. Th
 * skin
 * resource
 
-Make sure your add-on is still working after this first step in Thunderbird 68.
+Make sure your add-on is still working in Thunderbird 68 after this first step has been completed.
 
 ## manifest.json
 
