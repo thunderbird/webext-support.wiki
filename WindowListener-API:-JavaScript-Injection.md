@@ -1,7 +1,8 @@
 The WindowListener API will load the registered JavaScript file into the given windows and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
 * `onLoad()`
 * `onUnload()`
-and calls these when the window is loaded (or the add-on is being activated while the window is already open) and when the window is unloaded (or while the add-on is being deactivated, while the window is open).
+
+and calls `onLoad` when the window is loaded (or the add-on is being activated while the window is already open), and `onUnload` when the window is unloaded (or while the add-on is being deactivated, while the window is open).
 
 
 ```
