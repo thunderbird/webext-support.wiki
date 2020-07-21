@@ -1,8 +1,6 @@
-## Part 1
-
 In this first part we are still using Thunderbird 68 while updating the add-on. 
 
-### chrome.manifest
+# chrome.manifest
 
 First we need to check the content of chrome.manifest. The following entries may remain for now:
 
@@ -18,7 +16,7 @@ Entries like `category`, `interfaces`, `component` and `contract` have to go. Th
 
 Make sure your add-on is still working after this first step in Thunderbird 68.
 
-### manifest.json
+# manifest.json
 
 Copy the `api` folder from this repository into your add-on and define its location by adding an `experiment_apis` entry to your manifest:
 
@@ -53,7 +51,7 @@ Add an empty `background.js` file to your add-on and define its location by addi
   
 Remove the `legacy` entry from your manifest. Your `chrome.manifest` file is now ignored and your add-on is not doing anything anymore. 
 
-### background.js
+# background.js
 
 Register the `content` and `locale` entries from your `chrome.manifest` via a call to `registerChromeUrl()` in your background script (example is taken from the QuickFolders add-on):
 
