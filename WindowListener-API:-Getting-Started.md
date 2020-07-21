@@ -168,3 +168,15 @@ In the `onLoad()` function we load all other needed JavaScript files and inject 
 To load CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement`.
 
 You should either keep track of the ids of added elements or attach a unique class to all added elements, as you must clean up after yourself now: You have to remove all added elements when `onUnload()` is called.
+
+## window object
+
+The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that object is defined in the call to `startListening()`. This call actually enables the window listener and it is mandatory (example taken from QuickFolders add-on):
+
+```
+messenger.WindowListener.startListening("QF");
+```
+
+This has two consequences:
+* The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to the `onLoad()` function, so it can define these two variables on its own (see above example).
+* Any DOM element added to the window is living in the top window object, so any on* handler needs to include the full hierarchy (see the `oncommand` handler in the above example)
