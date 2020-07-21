@@ -1,4 +1,4 @@
-Howto: WindowListener API
+HowTo: WindowListener API
 1. Getting Started
 2. Options Dialog
 3. Finalizing
