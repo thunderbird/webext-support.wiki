@@ -1,4 +1,4 @@
-The WindowListener API will load the registered JavaScript file into the given windows and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
+The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
 * `onLoad()`
 * `onUnload()`
 
