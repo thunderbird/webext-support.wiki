@@ -28,7 +28,7 @@ To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to 
 Consequences of being loaded into an a custom object and not into the global window:
 
 * The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to `onLoad()`, so it can define these two variables on its own (see example below).
-* Any element added to the window is living in the top window object, so any `on_something_` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
+* Any element added to the window is living in the top window object, so any `on*` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
 
 ```
 function onLoad(window, wasAlreadyOpen) {
