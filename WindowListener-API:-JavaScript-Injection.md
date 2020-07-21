@@ -1,0 +1,77 @@
+The WindowListener API will load the registered JavaScript file into the given windows and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
+* `onLoad()`
+* `onUnload()`
+and calls these when the window is loaded (or the add-on is being activated while the window is already open) and when the window is unloaded (or while the add-on is being deactivated, while the window is open).
+
+
+```
+// import Services as an example
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+
+// called on window load or on add-on activation while window is open
+function onLoad(window, wasAlreadyOpen) {
+  ...
+}
+
+// called on window unload or on add-on deactivation while window is open
+function onUnload(window, isAddOnShutDown) {
+  ...
+}
+```
+## onLoad()
+
+In the `onLoad()` function you can load all other needed JavaScript files and inject the old XUL content using the built-in `window.MozXULElement.parseXULToFragment()` function. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+
+To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the example below.
+
+Consequences of being loaded into an a custom object and not into the global window:
+
+* The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to the `onLoad()` function, so it can define these two variables on its own (see example below).
+* Any DOM element added to the window is living in the top window object, so any `on_something_` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
+
+```
+function onLoad(window, wasAlreadyOpen) {
+    // make window and document available in this "sandbox"
+    this.window = window;
+    this.document = window.document;
+   
+    // Load all JS directly (formally done via script tags in the overlay file)
+    Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
+
+    // append to MailToolbarPalette
+    let toolbarpalette = window.MozXULElement.parseXULToFragment(`
+        <toolbarbutton id="QuickFolders-skipfolder"
+            class="qfElement toolbarbutton-1 chromeclass-toolbar-additional"
+            label="&quickfolders.toolbar.skip;" 
+            tooltiptext="&qf.tooltip.skipUnreadFolder;" 
+            oncommand="window.QF.QuickFolders.Interface.onSkipFolder(null);"
+        />
+`, 
+    ["chrome://quickfolders/locale/overlay.dtd"]);
+    // Add the parsed fragment to the UI.
+    window.document.getElementById("MailToolbarPalette").appendChild(toolbarpalette);
+
+    // add CSS
+    let styles = window.MozXULElement.parseXULToFragment(`	
+    <html:link class="qfElement" rel="stylesheet" href="chrome://quickfolders/content/style.css"/>);
+    // Add the parsed fragment to the UI.
+    window.document.documentElement.appendChild(styles);
+}
+```
+
+## onUnload()
+
+You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload()` is called.
+
+As the above example is taken from the QuickFolders add-on, it is adding a _qfElement_ `class` to all added elements. In `onUnload()` it can remove all of them:
+
+```
+function onUnload(window, isAddOnShutDown) {
+    // Remove all our added elements which are tagged with a UNIQUE classname
+    let elements = Array.from(window.document.getElementsByClassName("qfElement"));
+    console.log(elements);
+    for (let element of elements) {
+        element.remove();
+    }
+}
+```
