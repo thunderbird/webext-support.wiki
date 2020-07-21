@@ -14,6 +14,8 @@ function onLoad(window, wasAlreadyOpen) {
   ...
 }
 
+You can define more custom functions in this file but it must not execute anything directly. You do not need any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
+
 // called on window unload or on add-on deactivation while window is still open
 function onUnload(window, isAddOnShutDown) {
   ...
