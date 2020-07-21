@@ -1,1 +1,5 @@
-WIP
+You are almost done. In Thunderbird 78 all `*.xul` files have been renamed to `*.xhtml` files.
+
+You can either update the calls to `registerWindow()` in your background script or you can duplicate them and register both file types. The second option allows your add-on to run in Thunderbird 68 and Thunderbird 78. You must however add fallback checks for the internal changes from Thunderbird 68 to Thunderbird 78. As this complicates things, we suggest to not do that, but to release a "Thunderbird 78 only" version.
+
+The required changes are documented in the [update guide](https://developer.thunderbird.net/add-ons/updating/tb78/changes) on developer.thunderbird.net.
