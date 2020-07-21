@@ -1,4 +1,4 @@
-**In this first part we are still using Thunderbird 68 while updating the add-on. **
+**In this first part we are still using Thunderbird 68 while updating the add-on.**
 
 ## chrome.manifest
 
