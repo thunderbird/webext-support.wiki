@@ -71,6 +71,10 @@ As the above example is taken from the QuickFolders add-on, it is adding a _qfEl
 
 ```
 function onUnload(window, isAddOnShutDown) {
+    // no need to clean up UI on global shutdown
+    if (isAddOnShutDown)
+        return;
+
     // Remove all our added elements which are tagged with a UNIQUE classname
     let elements = Array.from(window.document.getElementsByClassName("qfElement"));
     console.log(elements);
