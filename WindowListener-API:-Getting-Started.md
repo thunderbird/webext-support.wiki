@@ -60,7 +60,7 @@ Load the default values of your preferences by specifing the relative location o
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content` and `locale` entries from your `chrome.manifest` via a call to `registerChromeUrl()` in your background script. Example taken from the QuickFolders add-on:
+Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. Example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
@@ -91,7 +91,7 @@ messenger.WindowListener.registerChromeUrl([
 ```
 ### WindowListener.registerWindow()
 
-For each `style` or `overlay` entry of your `chrome.manifest` file, add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
+For each `style` or `overlay` entry of your legacy `chrome.manifest` file, add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerWindow(
