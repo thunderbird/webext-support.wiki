@@ -5,8 +5,11 @@ _Please note that the future of experimental APIs is uncertain and they could be
 1. [Getting Started](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Getting-Started)
 > The first steps will be done while still using Thunderbird 68. We remove the legacy flag and setup the WindowListener API.
 
-2. [Options Dialog](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Options-Dialog)
+2. [JavaScript Injection](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)
+> Instead of overlaying, the WindowListener API injects a JavaScript file into each opened window. This section outlines how these JavaScript files have to look like.
+
+3. [Options Dialog](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Options-Dialog)
 > The options dialog needs special treatment and must be converted to HTML.
  
-3. [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Finalizing)
+4. [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Finalizing)
 > In the last step we switch over to Thunderbird 78 and deal with internal changes since Thunderbird 68.
