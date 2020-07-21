@@ -103,7 +103,7 @@ Each window (or better URL) may only be registered *once* and for each window on
 
 ### WindowListener.startListening()
 
-The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that injected object is defined in the call to `startListening()`. This call actually enables the window listener. The following example is taken from the QuickFolders add-on, defining the name of the injected object as "QF". All of the registered JavaScript files will be loaded into `window.QF`:
+The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that injected object is defined in the call to `startListening()`. This call actually enables the window listener. The following example is taken from the QuickFolders add-on, defining the name of the injected object as _QF_. All of the registered JavaScript files will be loaded into `window.QF`:
 
 ```
 messenger.WindowListener.startListening("QF");
