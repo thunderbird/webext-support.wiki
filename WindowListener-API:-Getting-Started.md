@@ -18,7 +18,7 @@ Make sure your add-on is still working after this first step in Thunderbird 68.
 
 ## manifest.json
 
-Copy the WindowListener API files ([`schema.json` and `implementation.js`](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener)) from the addon-developer-support repository into your add-on and define their locations by adding an `experiment_apis` entry to your manifest:
+Copy the WindowListener API files ([`schema.json` and `implementation.js`](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener)) from the addon-developer-support repository into your add-on and define their locations by adding an `experiment_apis` entry to your `manifest.json` file:
 
 ```
   "experiment_apis": {
@@ -34,7 +34,7 @@ Copy the WindowListener API files ([`schema.json` and `implementation.js`](https
   }
 ```
 
-Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your manifest.
+Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your `manifest.json` file.
 
 ```
   "background": {
@@ -44,11 +44,11 @@ Add an empty `background.js` file to your add-on and define its location by addi
   },
   ```
   
-Remove the `legacy` entry from your manifest. Your `chrome.manifest` file is now ignored and your add-on is not doing anything anymore. 
+Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.manifest` file is now ignored and your add-on is not doing anything anymore. 
 
 ## background.js
 
-In the background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be added to your background script.
+In the background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script.
 
 ### WindowListener.registerDefaultPrefs()
 
