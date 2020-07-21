@@ -45,7 +45,7 @@ function onLoad(window, wasAlreadyOpen) {
             class="qfElement toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
-            oncommand="window.QF.QuickFolders.Interface.onSkipFolder(null);"
+            oncommand="QF.QuickFolders.Interface.onSkipFolder(null);"
         />
 `, 
     ["chrome://quickfolders/locale/overlay.dtd"]);
