@@ -1,4 +1,4 @@
-Using the experimental WindowListener API allows to complete the conversion from a Legacy Overlay WebExtension into a MailExtension with a minimal amount of changes. This guide aims to describe this update process step by step.
+Using the experimental WindowListener API allows to complete the conversion from a Legacy Overlay WebExtension (Thunderbird 68) into a MailExtension (Thunderbird 78) with minimal amount of changes. This guide aims to describe this update process step by step.
 
 _Please keep in mind, that the future of experimental APIs is uncertain and they could get disabled in a later ESR as it was done for Firefox. The update using the WindowListener API should only be the first step. We encourage and try to support add-on developers to continue the update process to a pure MailExtension. Help us to identify and create still missing MailExtensions APIs, as this will allow to build future proof add-ons, which are independent of internal Thunderbird changes._
 
