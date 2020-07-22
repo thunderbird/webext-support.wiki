@@ -1,21 +1,22 @@
 The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
-* `onLoad()`
-* `onUnload()`
+* `onLoad(window, wasAlreadyOpen, namespace)`
+* `onUnload(window, isAddOnShutDown, namespace)`
 
 and calls `onLoad` when the window is loaded (or the add-on is being activated while the window is already open), and `onUnload` when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
+It is *not* loading the registered scripts directly into the window object of the opened windows, but into a unique wrapper object to prevent scope collisions between different add-ons. The name of the injected wrapper object is passed to the `onLoad` and `onUnload` functions in the `namespace` parameter.
 
 ```
 // import Services as an example
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 // called on window load or on add-on activation while window is already open
-function onLoad(window, wasAlreadyOpen) {
+function onLoad(window, wasAlreadyOpen, namespace) {
   ...
 }
 
 // called on window unload or on add-on deactivation while window is still open
-function onUnload(window, isAddOnShutDown) {
+function onUnload(window, isAddOnShutDown, namespace) {
   ...
 }
 ```
@@ -34,7 +35,7 @@ Consequences of being loaded into an a custom object and not into the global win
 * Any element added to the window is living in the top window object, so any `on*` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
 
 ```
-function onLoad(window, wasAlreadyOpen) {
+function onLoad(window, wasAlreadyOpen, namespace) {
     // make window and document available in this "sandbox"
     this.window = window;
     this.document = window.document;
@@ -48,7 +49,7 @@ function onLoad(window, wasAlreadyOpen) {
             class="qfElement toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
-            oncommand="QF.QuickFolders.Interface.onSkipFolder(null);"
+            oncommand="${namespace}.QuickFolders.Interface.onSkipFolder(null);"
         />
 `, 
     ["chrome://quickfolders/locale/overlay.dtd"]);
@@ -70,7 +71,7 @@ You should either keep track of the `ids` of added elements or attach a unique `
 As the above example is taken from the QuickFolders add-on, it is adding a _qfElement_ `class` to all added elements. In `onUnload()` it can remove all of them:
 
 ```
-function onUnload(window, isAddOnShutDown) {
+function onUnload(window, isAddOnShutDown, namespace) {
     // no need to clean up UI on global shutdown
     if (isAddOnShutDown)
         return;
