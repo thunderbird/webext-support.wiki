@@ -8,10 +8,7 @@ The conversion from a Legacy Overlay WebExtension (Thunderbird 68) to a MailExte
 2. [JavaScript Injection](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)
 > Instead of overlaying, the WindowListener API injects a JavaScript file into each opened window. This section outlines how these JavaScript files have to look like.
 
-3. [Options Dialog](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Options-Dialog)
-> The options dialog needs special treatment and must be converted to HTML.
- 
-4. [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Finalizing)
+3. [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Finalizing)
 > In the last step we switch over to Thunderbird 78 and deal with internal changes since Thunderbird 68.
 
 _Please note that the future of experimental APIs is uncertain and they could be deactivated in a later ESR like it was done for Firefox. Updating with the WindowListener API should only be the first step. We encourage and try to help add-on developers to continue the upgrade process to a pure MailExtension. Help us to identify and create still missing MailExtensions APIs, as this will allow building future proof add-ons, which are independent of internal Thunderbird changes._
