@@ -32,7 +32,7 @@ Copy the WindowListener API files ([`schema.json` and `implementation.js`](https
     }
   }
 ```
-You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html).
+You can just copy the above into your `manifest.json` file. Further background information can be found in the [official WebExtension documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html).
 
 Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your `manifest.json` file.
 
@@ -92,7 +92,7 @@ messenger.WindowListener.registerChromeUrl([
 
 ### WindowListener.registerOptionsPage()
 
-Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formally defined in the legacy entry of the `manifest.json`file:
+Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formally defined in the legacy entry of the `manifest.json` file:
 
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
