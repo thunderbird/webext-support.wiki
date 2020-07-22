@@ -32,7 +32,7 @@ Copy the WindowListener API files ([`schema.json` and `implementation.js`](https
     }
   }
 ```
-You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension Documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html).
+You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html).
 
 Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your `manifest.json` file.
 
@@ -108,7 +108,9 @@ overlay chrome://messenger/content/messenger.xul chrome://quickfolders/content/m
 style chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.css
 ```
 
-add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
+add a call to `registerWindow()` to your background script. Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
+
+Example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerWindow(
@@ -116,7 +118,6 @@ messenger.WindowListener.registerWindow(
     "chrome://quickfolders/content/scripts/messenger.js");
 ```
 
-Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
 
 ### WindowListener.startListening()
 
@@ -128,7 +129,7 @@ messenger.WindowListener.startListening();
 
 ### WindowListener.registerShutdownScript()
 
-On add-on shutdown, the API will unregister all chrome URLs. If your add-on is loading custom JSMs or registering custom XPCOM objects, than you need to manually take care of those in the shutdown script. When unloading custom JSM, it is also important to clear the cache. More details on why this is needed are given in the [Lifecycle section of the Experiments Guide](https://developer.thunderbird.net/add-ons/updating/tb78/experiments#managing-your-experiments-lifecycle).
+On add-on shutdown, the API will unregister all chrome URLs. If your add-on is loading custom JSMs or registering custom XPCOM objects, than you need to manually take care of those in the shutdown script. When unloading custom JSMs, it is important to clear the cache. More details on why this is needed are given in the [Lifecycle section of the Experiments Guide](https://developer.thunderbird.net/add-ons/updating/tb78/experiments#managing-your-experiments-lifecycle).
 
 If you register a shutdown script, it will be executed on add-on shutdown.
 
