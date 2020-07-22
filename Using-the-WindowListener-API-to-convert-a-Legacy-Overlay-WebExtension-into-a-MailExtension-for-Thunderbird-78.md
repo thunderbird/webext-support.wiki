@@ -1,6 +1,8 @@
-We encourage add-on developers to follow the WebExtension concept and try to use WebExtension/MailExtension APIs and write dedicated experiments for functions not yet available. However, we do know that this is not an easy task and many add-on developers struggle to get their add-on running in Thunderbird 78.
+Thunderbird 78 usually requires significant changes to add-ons, such as the locale and preference system as well converting XUL documents to HTML. Furthermore, the new WebExtension technology does not yet provide all the functions which are available to add-ons by using legacy Thunderbird APIs.
 
-The conversion from a Legacy Overlay WebExtension (Thunderbird 68) to a MailExtension (Thunderbird 78) can be completed with minimal changes, by using the experimental WindowListener API. This update process is described step by step in this manual.
+To support developers when updating we created the WindowListener bridge technology, which does not require all of these changes, just to get the add-on running in Thunderbird 78 again. The goal is to get as many add-ons compatible with the current ESR version, so the users can continue to work with their beloved add-ons.
+
+The update process using the WindowListener API is described step by step in this manual.
 
 1. [Getting Started](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Getting-Started)
 > The first steps will be done while still using Thunderbird 68. We remove the legacy flag and setup the WindowListener API.
