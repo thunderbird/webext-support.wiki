@@ -92,7 +92,7 @@ messenger.WindowListener.registerChromeUrl([
 
 ### WindowListener.registerOptionsPage()
 
-Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formaly defined in the legacy entry of the `manifest.json`file:
+Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formally defined in the legacy entry of the `manifest.json`file:
 
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
