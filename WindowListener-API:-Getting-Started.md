@@ -9,12 +9,12 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 * overlay
 * style
 
-Entries like `category`, `interfaces`, `component` and `contract` have to go. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to get rid of these. The following entries should be replaced by `content` entries:
+Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. The following entries should be replaced by `content` entries:
 
 * skin
 * resource
 
-Make sure your add-on is still working in Thunderbird 68 after this first step has been completed.
+Make sure your add-on is still working in Thunderbird 68 after this first step has been completed. Check all usages of icons and if all XUL documents work as expected.
 
 ## manifest.json
 
@@ -27,12 +27,12 @@ Copy the WindowListener API files ([`schema.json` and `implementation.js`](https
       "parent": {
         "scopes": ["addon_parent"],
         "paths": [["WindowListener"]],
-        "events": ["startup"],
         "script": "api/WindowListener/implementation.js"
       }
     }
   }
 ```
+You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension Documentation](experiments).
 
 Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your `manifest.json` file.
 
@@ -42,9 +42,9 @@ Add an empty `background.js` file to your add-on and define its location by addi
       "background.js"
     ]
   },
-  ```
+```
   
-Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.manifest` file is now ignored and your add-on is not doing anything anymore. 
+Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.manifest` file is now ignored, so your add-on will still load but will not doing anything anymore. In the next step, we will use the WindowLister API to get it functioning again.
 
 ## background.js
 
@@ -55,7 +55,7 @@ In the background script we will need to call a few methods from the WindowListe
 Load the default values of your preferences by specifing the relative location of your default file from the root of your extension:
 
 ```
-  messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
+messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
 ```
 
 ### WindowListener.registerChromeUrl()
