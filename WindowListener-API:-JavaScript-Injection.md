@@ -46,7 +46,7 @@ function onLoad(window, wasAlreadyOpen, namespace) {
     // append to MailToolbarPalette
     let toolbarpalette = window.MozXULElement.parseXULToFragment(`
         <toolbarbutton id="QuickFolders-skipfolder"
-            class="qfElement toolbarbutton-1 chromeclass-toolbar-additional"
+            class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
             oncommand="${namespace}.QuickFolders.Interface.onSkipFolder(null);"
@@ -58,7 +58,7 @@ function onLoad(window, wasAlreadyOpen, namespace) {
 
     // add CSS
     let styles = window.MozXULElement.parseXULToFragment(`	
-    <html:link class="qfElement" rel="stylesheet" href="chrome://quickfolders/content/style.css"/>);
+    <html:link class="${namespace}" rel="stylesheet" href="chrome://quickfolders/content/style.css" />);
     // Add the parsed fragment to the UI.
     window.document.documentElement.appendChild(styles);
 }
@@ -68,7 +68,7 @@ function onLoad(window, wasAlreadyOpen, namespace) {
 
 You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload()` is called.
 
-As the above example is taken from the QuickFolders add-on, it is adding a _qfElement_ `class` to all added elements. In `onUnload()` it can remove all of them:
+The above example is simply adding its unique namespace to the `class` attribute of all added elements. In `onUnload()` it can remove all of them:
 
 ```
 function onUnload(window, isAddOnShutDown, namespace) {
@@ -77,7 +77,7 @@ function onUnload(window, isAddOnShutDown, namespace) {
         return;
 
     // Remove all our added elements which are tagged with a UNIQUE classname
-    let elements = Array.from(window.document.getElementsByClassName("qfElement"));
+    let elements = Array.from(window.document.getElementsByClassName(namespace));
     console.log(elements);
     for (let element of elements) {
         element.remove();
