@@ -89,6 +89,17 @@ messenger.WindowListener.registerChromeUrl([
   ["locale",  "quickfolders", "zh-TW",  "chrome/locale/zh/"]
 ]);
 ```
+
+### WindowListener.registerOptionsPage()
+
+Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formaly defined in the legacy entry of the `manifest.json`file:
+
+```
+  messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
+```
+*Note: Do not use an `options_ui` entry in your `manifest.json` file, if an options page has been registered using the WindowListener. In Thunderbird 68 a second add-on option menu will be added by this option, because the API should not mess with core components, and this API has been designed for Thunderbird 78.*
+
+
 ### WindowListener.registerWindow()
 
 For each `style` or `overlay` entry of your legacy `chrome.manifest` file, add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
