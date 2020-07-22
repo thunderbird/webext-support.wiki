@@ -32,7 +32,7 @@ Copy the WindowListener API files ([`schema.json` and `implementation.js`](https
     }
   }
 ```
-You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension Documentation](experiments).
+You can just copy the above into your manifest.json file. Further background information can be found in the [official WebExtension Documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html).
 
 Add an empty `background.js` file to your add-on and define its location by adding a `background` entry to your `manifest.json` file.
 
