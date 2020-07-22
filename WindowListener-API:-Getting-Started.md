@@ -102,7 +102,13 @@ Add an entry to the add-on options menu. The 16px icon defined in the `manifest.
 
 ### WindowListener.registerWindow()
 
-For each `style` or `overlay` entry of your legacy `chrome.manifest` file, add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
+For each `style` or `overlay` entry of your legacy `chrome.manifest` file
+```
+overlay chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.xul
+style chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.css
+```
+
+add a call to `registerWindow()` to your background script. Example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerWindow(
@@ -110,18 +116,22 @@ messenger.WindowListener.registerWindow(
     "chrome://quickfolders/content/scripts/messenger.js");
 ```
 
-Each window (or better URL) may only be registered *once* and for each window only one JavaScript file may be registered. If you had multiple overlays and/or styles for the same window, you have to trigger all those things from that single JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
+Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
 
 ### WindowListener.startListening()
 
-The WindowListener API is not loading the registered scripts directly into the window object of the opened windows, but into a dedicated object of its own to prevent scope collisions between different add-ons. The name of that injected object is defined in the call to `startListening()`. This call actually enables the window listener. The following example is taken from the QuickFolders add-on, defining the name of the injected object as _QF_. All of the registered JavaScript files will be loaded into `window.QF`:
+This call actually enables the window listener.
 
 ```
-messenger.WindowListener.startListening("QF");
+messenger.WindowListener.startListening();
 ```
 
 ### WindowListener.registerShutdownScript()
 
-When the add-on shuts down, there might be additional things your add-on needs to do to clean up behind itself. The most important thing to mention is unloading any custom JSM and flushing the cache. More details on why this is needed are given in the [Lifecycle section of the Experiments Guide](https://developer.thunderbird.net/add-ons/updating/tb78/experiments#managing-your-experiments-lifecycle).
+On add-on shutdown, the API will unregister all chrome URLs. If your add-on is loading custom JSMs or registering custom XPCOM objects, than you need to manually take care of those in the shutdown script. When unloading custom JSM, it is also important to clear the cache. More details on why this is needed are given in the [Lifecycle section of the Experiments Guide](https://developer.thunderbird.net/add-ons/updating/tb78/experiments#managing-your-experiments-lifecycle).
 
 If you register a shutdown script, it will be executed on add-on shutdown.
+
+```
+messenger.WindowListener.registerShutdownScript("chrome://quicktext/content/scripts/shutdown.js")
+```
