@@ -92,13 +92,14 @@ messenger.WindowListener.registerChromeUrl([
 
 ### WindowListener.registerOptionsPage()
 
-Add an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem. It should be possible to just use the options page formally defined in the legacy entry of the `manifest.json` file:
+If your options page was defined in the removed `legacy` entry in your `manifest.json` file, register it via a call to:
 
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
 ```
-*Note: Do not use an `options_ui` entry in your `manifest.json` file, if an options page has been registered using the WindowListener. In Thunderbird 68 a second add-on option menu will be added by this option, because the API should not mess with core components, and this API has been designed for Thunderbird 78.*
+This adds an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem.
 
+*Note: You do not need this, if your add-on is already using the new `options_ui` entry in your `manifest.json` file.*
 
 ### WindowListener.registerWindow()
 
