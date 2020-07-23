@@ -4,4 +4,4 @@ In Thunderbird 78 all `*.xul` files have been renamed to `*.xhtml` files. You ca
 
 If your add-on includes any `*.xul` files of your own, which you use in your options page or any other dialog opened by your add-on, you need to rename those to `*.xhtml` as well. Otherwise they are not rendered correctly.
 
-Furthermore you must implement all the changes required for XUL and API deprecation which are documented in the [update guide](https://developer.thunderbird.net/add-ons/updating/tb78/changes) on developer.thunderbird.net.
+Furthermore you must implement all the changes required for XUL and API deprecations which are documented in the [update guide](https://developer.thunderbird.net/add-ons/updating/tb78/changes) on developer.thunderbird.net.
