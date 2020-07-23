@@ -130,7 +130,7 @@ messenger.WindowListener.startListening();
 
 ### WindowListener.registerShutdownScript()
 
-On add-on shutdown, the API will unregister all chrome URLs. If your add-on is loading custom JSMs or registering custom XPCOM objects, than you need to manually take care of those in the shutdown script. When unloading custom JSMs, it is important to clear the cache. More details on why this is needed are given in the [Lifecycle section of the Experiments Guide](https://developer.thunderbird.net/add-ons/updating/tb78/experiments#managing-your-experiments-lifecycle).
+On add-on shutdown, the API will unregister all chrome URLs and will unload und flush all custom JSMs for you. If your add-on is doing anything beyond that, like registering custom XPCOM objects, than you need to manually take care of those in a shutdown script. 
 
 If you register a shutdown script, it will be executed on add-on shutdown.
 
