@@ -2,9 +2,9 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad`
 * `onUnload`
 
-and calls `onLoad` when the window is loaded (or the add-on is being activated while the window is already open), and `onUnload` when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
+The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` functionis called when the window is unloaded (_or while the add-on is being deactivated, while the window is still open_).
 
-The WindowListener API is *not* loading the registered scripts directly into the window object of the opened windows, but into a unique wrapper object to prevent scope collisions between different add-ons. The name of the injected wrapper object is passed to the `onLoad` and `onUnload` functions in the `namespace` parameter.
+The WindowListener API is *not* loading the registered scripts directly into the window object of the opened window, but into a unique wrapper object to prevent scope collisions between different add-ons. The name of the injected wrapper object is passed to the `onLoad` and `onUnload` functions in the `namespace` parameter.
 
 ```
 // import Services as an example
