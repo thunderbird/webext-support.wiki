@@ -32,7 +32,7 @@ To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to 
 If a call to your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the `namespace` of this object (see the `oncommand` handler in the example below).
 
 ```
-function onLoad(wasAlreadyOpen, namespace) { 
+function onLoad(wasAlreadyOpen) { 
     // Load all JS directly
     // This a 1-to-1 replacement for the script tags in the former overlay files,
     // so keep the same order if multiple files are loaded.
@@ -69,7 +69,7 @@ You should either keep track of the `ids` of added elements or attach a unique `
 The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload()` it can remove all of them:
 
 ```
-function onUnload(isAddOnShutDown, namespace) {
+function onUnload(isAddOnShutDown) {
     // no need to clean up UI on global shutdown
     if (isAddOnShutDown)
         return;
