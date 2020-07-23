@@ -76,7 +76,6 @@ function onUnload(isAddOnShutDown) {
 
     // Remove all our added elements which are tagged with a unique classname
     let elements = Array.from(window.document.getElementsByClassName(namespace));
-    console.log(elements);
     for (let element of elements) {
         element.remove();
     }
