@@ -2,7 +2,7 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad`
 * `onUnload`
 
-The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` functionis called when the window is unloaded (_or while the add-on is being deactivated, while the window is still open_).
+The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` functionis called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
 The WindowListener API is *not* loading the registered scripts directly into the window object of the opened window, but into a unique wrapper object to prevent scope collisions between different add-ons. The name of the injected wrapper object is passed to the `onLoad` and `onUnload` functions in the `namespace` parameter.
 
@@ -11,17 +11,17 @@ The WindowListener API is *not* loading the registered scripts directly into the
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 // called on window load or on add-on activation while window is already open
-function onLoad(window, wasAlreadyOpen, namespace) {
+function onLoad(wasAlreadyOpen, namespace) {
   ...
 }
 
 // called on window unload or on add-on deactivation while window is still open
-function onUnload(window, isAddOnShutDown, namespace) {
+function onUnload(isAddOnShutDown, namespace) {
   ...
 }
 ```
 
-You can define more custom functions in this file but it must not execute anything directly. You do not need any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
+You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
 
 ## onLoad()
 
@@ -31,15 +31,10 @@ To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to 
 
 Consequences of being loaded into a wrapper object and not into the global window:
 
-* The `window` and `document` variables usually available to overlayed scripts do not exist. However, the `window` object is passed to `onLoad()`, so it can define these two variables on its own (see example below).
 * Any element added to the window is living in the top window object, so any `on*` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
 
 ```
-function onLoad(window, wasAlreadyOpen, namespace) {
-    // make window and document available in this "sandbox"
-    this.window = window;
-    this.document = window.document;
-   
+function onLoad(wasAlreadyOpen, namespace) { 
     // Load all JS directly (formally done via script tags in the overlay file)
     Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
@@ -71,7 +66,7 @@ You should either keep track of the `ids` of added elements or attach a unique `
 The above example is simply adding its unique namespace to the `class` attribute of all added elements. In `onUnload()` it can remove all of them:
 
 ```
-function onUnload(window, isAddOnShutDown, namespace) {
+function onUnload(isAddOnShutDown, namespace) {
     // no need to clean up UI on global shutdown
     if (isAddOnShutDown)
         return;
