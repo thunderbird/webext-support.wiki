@@ -2,21 +2,21 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad`
 * `onUnload`
 
-The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` functionis called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
+The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
-The WindowListener API is *not* loading the registered scripts directly into the window object of the opened window, but into a unique wrapper object to prevent scope collisions between different add-ons. The name of the injected wrapper object is passed to the `onLoad` and `onUnload` functions in the `namespace` parameter.
+The WindowListener API is *not* loading the registered scripts directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons, effectivly creating a protected scope for your extension. The name of the injected wrapper object is available via the global `namespace` variable.
 
 ```
 // import Services as an example
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 // called on window load or on add-on activation while window is already open
-function onLoad(wasAlreadyOpen, namespace) {
+function onLoad(wasAlreadyOpen) {
   ...
 }
 
 // called on window unload or on add-on deactivation while window is still open
-function onUnload(isAddOnShutDown, namespace) {
+function onUnload(isAddOnShutDown) {
   ...
 }
 ```
@@ -29,9 +29,7 @@ In `onLoad()` you can load all other needed JavaScript files and inject the XUL 
 
 To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the example below.
 
-Consequences of being loaded into a wrapper object and not into the global window:
-
-* Any element added to the window is living in the top window object, so any `on*` handler needs to include the full hierarchy (see the `oncommand` handler in the example below)
+If a call to your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the `namespace` of this object (see the `oncommand` handler in the example below).
 
 ```
 function onLoad(wasAlreadyOpen, namespace) { 
@@ -40,7 +38,7 @@ function onLoad(wasAlreadyOpen, namespace) {
     // so keep the same order if multiple files are loaded.
     Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-    // append to MailToolbarPalette
+    // Load a XUL fragment (providing the needed DTD files as well)
     let toolbarpalette = window.MozXULElement.parseXULToFragment(`
         <toolbarbutton id="QuickFolders-skipfolder"
             class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
@@ -50,14 +48,17 @@ function onLoad(wasAlreadyOpen, namespace) {
         />
 `, 
     ["chrome://quickfolders/locale/overlay.dtd"]);
-    // Add the parsed fragment to the UI.
+    // Add the loaded XUL fragment to the document
     window.document.getElementById("MailToolbarPalette").appendChild(toolbarpalette);
 
-    // add CSS
+    // Load a CSS file.
     let styles = window.MozXULElement.parseXULToFragment(`	
     <html:link class="${namespace}" rel="stylesheet" href="chrome://quickfolders/content/style.css" />);
-    // Add the parsed fragment to the UI.
+    // Add the loaded CSS file to the document.
     window.document.documentElement.appendChild(styles);
+
+    // Call a function provided by the loaded JavaScript file.
+    QuickFolders.init();
 }
 ```
 
@@ -65,7 +66,7 @@ function onLoad(wasAlreadyOpen, namespace) {
 
 You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload()` is called.
 
-The above example is simply adding its unique namespace to the `class` attribute of all added elements. In `onUnload()` it can remove all of them:
+The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload()` it can remove all of them:
 
 ```
 function onUnload(isAddOnShutDown, namespace) {
