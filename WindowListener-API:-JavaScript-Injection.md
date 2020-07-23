@@ -35,7 +35,9 @@ Consequences of being loaded into a wrapper object and not into the global windo
 
 ```
 function onLoad(wasAlreadyOpen, namespace) { 
-    // Load all JS directly (formally done via script tags in the overlay file)
+    // Load all JS directly
+    // This a 1-to-1 replacement for the script tags in the former overlay files,
+    // so keep the same order if multiple files are loaded.
     Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
     // append to MailToolbarPalette
