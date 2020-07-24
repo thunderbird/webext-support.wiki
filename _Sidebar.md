@@ -1,3 +1,5 @@
+**[Home](home)**
+
 **Using the WindowListener API to convert a Legacy Overlay WebExtension into a MailExtension for Thunderbird 78**
 
 * [Introduction](https://github.com/thundernest/addon-developer-support/wiki/Using-the-WindowListener-API-to-convert-a-Legacy-Overlay-WebExtension-into-a-MailExtension-for-Thunderbird-78)
