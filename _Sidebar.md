@@ -8,4 +8,5 @@
 **Using the BootstrapLoader API to convert a Legacy Bootstrap WebExtension into a MailExtension for Thunderbird 78**
 
 * [Introduction](https://github.com/thundernest/addon-developer-support/wiki/Using-the-BootstrapLoader-API-to-convert-a-Legacy-Bootstrap-WebExtension-into-a-MailExtension-for-Thunderbird-78)
+* [Getting Started](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Getting-Started)
 * [About bootstrap.js](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js)
