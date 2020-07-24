@@ -7,10 +7,14 @@ The `onLoad` function is called when the window is loaded (or the add-on is bein
 The WindowListener API is *not* loading the registered scripts directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectivly creates a protected scope for your add-on. The following global objects are available in that scope:
 
 * `window`: A reference to the parent `window` object of the opened window.
+
 * `document`: An alias for `window.document`.
+
 * `extension`: The `extension` object of your add-on, which you probably do not need in the first conversion step. It is partially covered in the [MailExtension API documentation]() and provides access to a lot of helpful methods to interact with MailExtension APIs, such as `messageManager`, `folderManager`, `windowManager`, `tabManager` and `localeData`. 
-* `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`.
-* `namespace`: The unique name of the injected wrapper object this script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the `namespace` of this object: `window[namespace].*` (see the `oncommand` handler in the example below).
+
+* `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
+
+* `namespace`: The unique name of the wrapper object your script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the name of this object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
 ```
 // import Services as an example
@@ -48,7 +52,7 @@ function onLoad(wasAlreadyOpen) {
             class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
-            oncommand="${namespace}.QuickFolders.Interface.onSkipFolder(null);"
+            oncommand="window.${namespace}.QuickFolders.Interface.onSkipFolder(null);"
         />
 `, 
     ["chrome://quickfolders/locale/overlay.dtd"]);
