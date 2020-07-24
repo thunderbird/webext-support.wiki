@@ -24,6 +24,6 @@ The reason `ADDON_UNINSTALL` supported by the original bootstrap loader of Thund
 ## Global Variables and Objects
 
 Besides the 7 `reasons` mentioned in the last section, the following global objects are available to your script:
-* `addon`: The [Addon](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Add-on_Manager/Addon) Object for your extension
+* `addon`: The [Addon](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Add-on_Manager/Addon) Object for your add-on
 * `extension`: The `extension` object of your add-on, which you probably do not need in the first conversion step. It is partially covered in the [MailExtension API documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html#using-folder-and-message-types) and provides access to a lot of helpful methods to interact with MailExtension APIs, such as `messageManager`, `folderManager`, `windowManager`, `tabManager` and `localeData`. 
 * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
