@@ -4,7 +4,13 @@ The WindowListener API will load the registered JavaScript file into the given w
 
 The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
-The WindowListener API is *not* loading the registered scripts directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectivly creates a protected scope for your add-on. The name of the injected wrapper object is available via the global `namespace` variable.
+The WindowListener API is *not* loading the registered scripts directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectivly creates a protected scope for your add-on. The following global objects are available in that scope:
+
+* `window`: A reference to the parent `window` object of the opened window.
+* `document`: An alias for `window.document`.
+* `extension`: The `extension` object of your add-on, which you probably do not need in the first conversion step. It is partially covered in the [MailExtension API documentation]() and provides access to a lot of helpful methods to interact with MailExtension APIs, such as `messageManager`, `folderManager`, `windowManager`, `tabManager` and `localeData`. 
+* `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`.
+* `namespace`: The unique name of the injected wrapper object this script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the `namespace` of this object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
 ```
 // import Services as an example
@@ -28,8 +34,6 @@ You can define more custom functions in this file. You do not need to define any
 In `onLoad()` you can load all other needed JavaScript files and inject the XUL content. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function as seen in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
 To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the example below.
-
-If a call to your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the `namespace` of this object (see the `oncommand` handler in the example below).
 
 ```
 function onLoad(wasAlreadyOpen) { 
