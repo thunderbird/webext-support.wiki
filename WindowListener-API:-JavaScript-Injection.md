@@ -21,7 +21,7 @@ function onUnload(isAddOnShutDown) {
 
 You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
 
-**Note:** The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectivly creates a protected scope for your add-on. The following global objects are available in that scope:
+**Note:** The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on. The following global objects are available in that scope:
 
 * `window`: A reference to the parent `window` object of the opened window.
 * `document`: An alias for `window.document`.
