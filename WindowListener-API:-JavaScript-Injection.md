@@ -5,8 +5,13 @@ The WindowListener API will load the registered JavaScript file into the given w
 The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
 
 ```
-// import Services as an example
+// Import any needed modules.
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+
+// Load all your JavaScript files.
+// This a 1-to-1 replacement for the script tags in the former overlay files,
+// so keep the same order if multiple files are loaded.
+Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
 // called on window load or on add-on activation while window is already open
 function onLoad(wasAlreadyOpen) {
@@ -31,17 +36,14 @@ You can define more custom functions in this file. You do not need to define any
 
 ## onLoad()
 
-In `onLoad()` you can load all other needed JavaScript files and inject the XUL content. You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function as seen in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+In `onLoad()` you can inject your XUL content and load CSS files. 
 
-To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in the example below.
+You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function as seen in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+
+To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in following example which is taken from the QuickFolders add-on:
 
 ```
 function onLoad(wasAlreadyOpen) { 
-    // Load all JS directly
-    // This a 1-to-1 replacement for the script tags in the former overlay files,
-    // so keep the same order if multiple files are loaded.
-    Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
-
     // Load a XUL fragment (providing the needed DTD files as well)
     let toolbarpalette = window.MozXULElement.parseXULToFragment(`
         <toolbarbutton id="QuickFolders-skipfolder"
