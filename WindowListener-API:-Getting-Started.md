@@ -4,15 +4,15 @@
 
 First you need to check the content of your legacy `chrome.manifest` file. The following entries may remain for now:
 
-* content
-* locale
-* overlay
-* style
+* `content`
+* `locale`
+* `overlay`
+* `style`
 
 Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. The following entries should be replaced by `content` entries:
 
-* skin
-* resource
+* `skin` 
+* `resource`
 
 Make sure your add-on is still working in Thunderbird 68 after this first step has been completed. Check all usages of icons and if all XUL documents work as expected.
 
