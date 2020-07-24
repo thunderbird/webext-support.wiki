@@ -100,7 +100,7 @@ If your options page was defined in the removed `legacy` entry in your `manifest
 ```
 This adds an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem.
 
-*Note: You do not need this, if your add-on is already using the new `options_ui` entry in your `manifest.json` file.*
+*Note: Not needed if your add-on is already using the new `options_ui` entry in the `manifest.json` file.*
 
 ### WindowListener.registerWindow()
 
