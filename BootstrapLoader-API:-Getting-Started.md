@@ -88,6 +88,8 @@ Register your bootstrap script via a call to:
   messenger.BootstrapLoader.registerBootstrapScript("bootstrap.js")
 ```
 
+## bootstrap.js
+
 The BootstrapLoader API will call the following functions defined in your bootstrap script:
 * `startup(data, reason)`
 * `shutdown(data, reason)`
