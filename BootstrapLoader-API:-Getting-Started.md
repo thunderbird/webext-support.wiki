@@ -6,10 +6,8 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 
 * `content`
 * `locale`
-* `overlay`
-* `style`
 
-Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. The following entries should be replaced by `content` entries:
+Entries like `category`, `interfaces`, `component`, `contract`, `overlay`and `style` where already not supported by bootstrapped add-ons and should not exist in your `chrome.manifest` file. The following entries should be replaced by `content` entries:
 
 * `skin` 
 * `resource`
@@ -89,3 +87,13 @@ Register your bootstrap script via a call to:
 ```
   messenger.BootstrapLoader.registerBootstrapScript("bootstrap.js")
 ```
+
+The original bootstrap loader called the following functions in your bootstrap script:
+* `install(data, reason)`
+* `uninstall(data, reason)`
+* `startup(data, reason)`
+* `shutdown(data, reason)`
+
+The BootstrapLoader API only supports:
+* `startup(data, reason)`
+* `shutdown(data, reason)`
