@@ -57,6 +57,7 @@ Load the default values of your preferences by specifing the relative location o
 ```
 messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
 ```
+_Note: Not needed if your add-on does not use a default preference file._
 
 ### WindowListener.registerChromeUrl()
 
