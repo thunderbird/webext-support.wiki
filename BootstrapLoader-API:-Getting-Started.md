@@ -7,7 +7,7 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 * `content`
 * `locale`
 
-Entries like `category`, `interfaces`, `component`, `contract`, `overlay`and `style` where already not supported by bootstrapped add-ons and should not exist in your `chrome.manifest` file. The following entries should be replaced by `content` entries:
+Entries like `category`, `interfaces`, `component`, `contract`, `overlay` and `style` where already not supported by bootstrapped add-ons and should not exist in your `chrome.manifest` file. The following entries should be replaced by `content` entries:
 
 * `skin` 
 * `resource`
