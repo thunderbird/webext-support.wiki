@@ -7,7 +7,7 @@ The update process using the BootstrapLoader API is described step by step in th
 1. [Getting Started](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Getting-Started)
 > The first steps will be done while still using Thunderbird 68. We remove the legacy flag and setup the BootstrapLoader API.
 
-2. [Adjusting the bootstrap script](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Adjusting-the-bootstrap-script)
+2. [About the bootstrap script](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-the-bootstrap-script)
 > The BootstrapLoader API does not support all features of the original bootstrap loader of Thunderbird 68 and requires a few changes to your bootstrap script.
 
 3. [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-Finalizing)
