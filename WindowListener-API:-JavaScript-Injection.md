@@ -34,6 +34,8 @@ You can define more custom functions in this file. You do not need to define any
 * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
 * `namespace`: The unique name of the wrapper object your script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the name of the injected wrapper object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
+**Note:** If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executes in the window scope.
+
 ## onLoad()
 
 In `onLoad()` you can inject your XUL content and load CSS files. 
