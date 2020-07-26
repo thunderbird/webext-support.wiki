@@ -41,7 +41,7 @@ Add an empty `background.js` file to your add-on and define its location by addi
     "scripts": [
       "background.js"
     ]
-  },
+  }
 ```
   
 Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.manifest` file is now ignored, so your add-on will still load but will not do anything anymore. In the next step, we will use the WindowLister API to get it functioning again.
