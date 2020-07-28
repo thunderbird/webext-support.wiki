@@ -26,7 +26,7 @@ function onUnload(isAddOnShutDown) {
 
 You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
 
-**Note:** The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on. The following global objects are available in that scope:
+The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on. The following global objects are available in that scope:
 
 * `window`: A reference to the parent `window` object of the opened window.
 * `document`: An alias for `window.document`.
@@ -34,7 +34,7 @@ You can define more custom functions in this file. You do not need to define any
 * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
 * `namespace`: The unique name of the wrapper object your script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the name of the injected wrapper object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
-**Note:** If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope.
+**Note:** _If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope._
 
 ## onLoad()
 
