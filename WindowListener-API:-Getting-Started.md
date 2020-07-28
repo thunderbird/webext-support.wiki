@@ -107,7 +107,15 @@ If your options page was defined in the removed `legacy` entry in your `manifest
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
 ```
-This re-adds an entry for your add-on to the add-on options menu. Your 16px icon (or your scalled down 32px icon) defined in the `manifest.json` file will be used for the iconic menuitem.
+This re-adds an entry for your add-on to the add-on options menu. Your icon defined in the `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your manifest.json file, add an icon entry:
+
+```
+"icons": {
+    "16": "content/skin/icon16.png"
+    "32": "content/skin/icon32.png"
+  },
+```
+If defined, the 16px icon is used. Otherwise a downscaled version of the smalest available icon is used. 
 
 ### WindowListener.registerWindow()
 
