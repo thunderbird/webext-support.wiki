@@ -103,12 +103,12 @@ messenger.WindowListener.registerChromeUrl([
 
 ### WindowListener.registerOptionsPage()
 
-If your options page was defined in the removed `legacy` entry in your `manifest.json` file, register it via a call to:
+If your options page was defined in the removed `legacy` entry in your `manifest.json` file, you can re-register it via a call to:
 
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
 ```
-This adds an entry to the add-on options menu. The icon defined in the `manifest.json` file will be used for the iconic menuitem.
+This re-adds an entry for your add-on to the add-on options menu. Your 16px icon (or your scalled down 32px icon) defined in the `manifest.json` file will be used for the iconic menuitem.
 
 ### WindowListener.registerWindow()
 
