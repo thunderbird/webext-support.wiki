@@ -9,12 +9,9 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 * `overlay`
 * `style`
 
-Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. The following entries should be replaced by `content` entries:
+Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. 
 
-* `skin` 
-* `resource`
-
-For example the QuickFolders add-on had to remove the following entries:
+The `skin` and `resource` entries must also be removed, its former usage can be replaced by the `content` entry. For example the QuickFolders add-on had to remove the following entries:
 ```
 skin quickfolders  classic/1.0 skin/
 resource quickfolders  chrome://quickfolders/content/
