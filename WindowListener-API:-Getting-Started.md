@@ -138,7 +138,7 @@ messenger.WindowListener.registerWindow(
 
 ### WindowListener.registerShutdownScript()
 
-Whenever legacy overlay add-ons were disabled, uninstalled or updated, Thunderbird had to be restarted. This is different now for MailExtensions: They can be disabled, removed and updated restartless. So whenever your addon shuts down, you have to manually clean up. Most of the UI cleanup is happening in the `onUnload` function of your injected JavaScript files. The WindowListener API will automatically unregister all chrome URLs and will unload and flush all custom JSMs loaded by your add-onf. If your add-on is doing anything beyond that, you need to manually take care of those in a shutdown script. Examples of such advanced registrations are:
+Whenever legacy overlay add-ons were disabled, uninstalled or updated, Thunderbird had to be restarted. This is different now for MailExtensions: They can be disabled, removed and updated restartless. So whenever your addon shuts down, you have to manually clean up. Most of the UI cleanup is happening in the `onUnload` function of your injected JavaScript files. The WindowListener API will automatically unregister all chrome URLs and will unload and flush all custom JSMs loaded by your add-on. If your add-on is doing anything beyond that, you need to manually take care of it in a shutdown script. Examples of such advanced registrations are:
 * [observers](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Reference/Interface/nsIObserverService)
 * [custom autocomplete components](https://github.com/jobisoft/TbSync/blob/master/content/modules/abAutoComplete.js#L34-L59)
 * other custom XPCOM componets
