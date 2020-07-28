@@ -61,7 +61,7 @@ _Note: Not needed if your add-on does not use a default preference file._
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. Example taken from the QuickFolders add-on:
+Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. Example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
@@ -98,9 +98,7 @@ If your options page was defined in the removed `legacy` entry in your `manifest
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
 ```
-This adds an entry to the add-on options menu. The 16px icon defined in the `manifest.json` file will be used for the iconic menuitem.
-
-*Note: Not needed if your add-on is already using the new `options_ui` entry in the `manifest.json` file.*
+This adds an entry to the add-on options menu. The icon defined in the `manifest.json` file will be used for the iconic menuitem.
 
 ### WindowListener.registerWindow()
 
@@ -137,4 +135,3 @@ This call actually enables the window listener.
 ```
 messenger.WindowListener.startListening();
 ```
-
