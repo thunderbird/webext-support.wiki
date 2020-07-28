@@ -70,7 +70,7 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. Example taken from the QuickFolders add-on:
+Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
@@ -99,6 +99,7 @@ messenger.WindowListener.registerChromeUrl([
   ["locale",  "quickfolders", "zh-TW",  "chrome/locale/zh/"]
 ]);
 ```
+The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. 
 
 ### WindowListener.registerOptionsPage()
 
@@ -107,25 +108,25 @@ If your options page was defined in the removed `legacy` entry in your `manifest
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
 ```
-This re-adds an entry for your add-on to the add-on options menu. Your icon defined in the `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your manifest.json file, add an icon entry:
+This re-adds an entry for your add-on to the add-on options menu. The icon defined in your `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your `manifest.json` file, add an icon entry like the following one:
 
 ```
 "icons": {
     "16": "content/skin/icon16.png"
     "32": "content/skin/icon32.png"
-  },
+  }
 ```
 If defined, the 16px icon is used. Otherwise a downscaled version of the smalest available icon is used. 
 
 ### WindowListener.registerWindow()
 
-For each `style` or `overlay` entry of your legacy `chrome.manifest` file
+Add a call to `registerWindow()` to your background script for each `style` or `overlay` entry of your legacy `chrome.manifest` file
 ```
 overlay chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.xul
 style chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.css
 ```
 
-add a call to `registerWindow()` to your background script. Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
+Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
 
 Example taken from the QuickFolders add-on:
 
@@ -137,7 +138,7 @@ messenger.WindowListener.registerWindow(
 
 ### WindowListener.registerShutdownScript()
 
-On add-on shutdown, the API will unregister all chrome URLs and will unload und flush all custom JSMs for you. If your add-on is doing anything beyond that, like registering custom XPCOM objects, than you need to manually take care of those in a shutdown script. 
+Whenever legacy overlay add-ons were disabled, uninstalled or updated, Thunderbird had to be restarted. This is different now for MailExtensions: They can be disabled, removed and updated restartless. So whenever your addon shuts down, you have to manually clean up. Most of the UI cleanup is happening in the `onUnload` function of your injected JavaScript files. The WindowListener API will automatically unregister all chrome URLs and will unload and flush all custom JSMs loaded by your add-onfor you. If your add-on is doing anything beyond that, like registering custom XPCOM objects, than you need to manually take care of those in a shutdown script. 
 
 If you register a shutdown script, it will be executed on add-on shutdown.
 
