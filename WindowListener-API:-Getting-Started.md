@@ -22,7 +22,7 @@ resource quickfolders  chrome://quickfolders/content/
 
 To access the skin folder, move it into the content folder and and access it via the content URL. The former usage of `chrome://quickfolders/skin/` has to be replaced by `chrome://quickfolders/content/skin`. 
 
-**Note:** We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not defined for the standard type `classic/1.0`.
+**Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not defined for the standard type `classic/1.0`._
 
 Make sure your add-on is still working in Thunderbird 68 after this first step has been completed. Check all usages of icons and if all XUL documents work as expected.
 
@@ -67,7 +67,7 @@ Load the default values of your preferences by specifing the relative location o
 ```
 messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
 ```
-_Note: Not needed if your add-on does not use a default preference file._
+**Note:** _Not needed if your add-on does not use a default preference file._
 
 ### WindowListener.registerChromeUrl()
 
