@@ -13,13 +13,16 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // so keep the same order if multiple files are loaded.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-// called on window load or on add-on activation while window is already open
+// Called on window load or on add-on activation while window is already open.
 function onLoad(wasAlreadyOpen) {
   ...
 }
 
-// called on window unload or on add-on deactivation while window is still open
-function onUnload(isAddOnShutDown) {
+// Called on window unload. The parameter isWindowClosing being true indicates,
+// that UI cleanup can be skipped, as the window is closed by the user or because
+// Thunderbird itself is shutting down. If that parameter is false, any UI
+// modification applied to the window have to be removed.
+function onUnload(isWindowClosing) {
   ...
 }
 ```
@@ -77,7 +80,14 @@ You should either keep track of the `ids` of added elements or attach a unique `
 The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload()` it can remove all of them:
 
 ```
-function onUnload(isAddOnShutDown) {
+function onUnload(isWindowClosing) {
+    // The parameter isWindowClosing being true indicates,
+    // that UI cleanup can be skipped, as the window is closed by the user or because
+    // Thunderbird itself is shutting down. If that parameter is false, any UI
+    // modification applied to the window have to be removed.
+    if (isWindowClosing)
+      return;
+
     // Remove all our added elements which are tagged with a unique classname
     let elements = Array.from(window.document.getElementsByClassName(namespace));
     for (let element of elements) {
