@@ -1,8 +1,10 @@
 The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
-* `onLoad`
-* `onUnload`
+* `onLoad(isAddonActivation)`
+* `onUnload(isAddonDeactivation)`
 
-The `onLoad` function is called when the add-on should load its content into the window (window being opened or the add-on being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the add-on should unload its content from the window (window being closed or add-on being deactivated, while the window is still open).
+The `onLoad` function is called when the add-on should load its content into the window. The parameter `isAddonActivation` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
+
+The `onUnload` function is called when the add-on should unload its content from the window. The parameter `isAddonDeactivation` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
 ```
 // Import any needed modules.
@@ -19,24 +21,16 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // by file-scope code executed during load.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-// Called whenever this add-on should load its content into the window.
-// The parameter isAddonActivation being true indicates, that the window
-// itself was already open while the add-on has been activated.
 function onLoad(isAddonActivation) {
   ...
 }
 
-// Called whenever this add-on should unload its content from the window.
-// The parameter isAddonDeactivation being true indicates,
-// that UI cleanup is requested, as the add-on has been deactivated while
-// the window is still open. If the window is closed by the user or because
-// Thunderbird itself is shutting down, isAddonDeactivation will be false.
 function onUnload(isAddonDeactivation) {
   ...
 }
 ```
 
-You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad()` and/or `onUnload()`.
+You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad` and/or `onUnload`.
 
 The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on. The following global objects are available in that scope:
 
@@ -48,9 +42,9 @@ The WindowListener API is _not_ loading the registered script directly into the 
 
 **Note:** _If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope._
 
-## onLoad()
+## onLoad
 
-In `onLoad()` you can inject your XUL content and load CSS files. 
+In `onLoad` you can inject your XUL content and load CSS files. 
 
 You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function as seen in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
@@ -82,11 +76,11 @@ function onLoad(isAddonActivation) {
 }
 ```
 
-## onUnload()
+## onUnload
 
-You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload()` is called.
+You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload` is called.
 
-The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload()` it can remove all of them:
+The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload` it can remove all of them:
 
 ```
 function onUnload(isAddonDeactivation) {
