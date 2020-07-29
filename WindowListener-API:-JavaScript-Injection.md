@@ -21,7 +21,7 @@ Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.
 
 // Called whenever this add-on should load its content into the window.
 // The parameter isAddonActivation being true indicates, that the window
-/ itself was already open while the add-on has been activated.
+// itself was already open while the add-on has been activated.
 function onLoad(isAddonActivation) {
   ...
 }
