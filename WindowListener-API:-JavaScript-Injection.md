@@ -61,7 +61,8 @@ function onLoad(wasAlreadyOpen) {
 
     // Load a CSS file.
     let styles = window.MozXULElement.parseXULToFragment(`	
-    <html:link class="${namespace}" rel="stylesheet" href="chrome://quickfolders/content/style.css" />);
+        <html:link class="${namespace}" rel="stylesheet" href="chrome://quickfolders/content/style1.css" />
+        <html:link class="${namespace}" rel="stylesheet" href="chrome://quickfolders/content/style2.css" />`);
     // Add the loaded CSS file to the document.
     window.document.documentElement.appendChild(styles);
 
