@@ -2,7 +2,7 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad`
 * `onUnload`
 
-The `onLoad` function is called when add-on should load its content into the window (window being opened or the add-on being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the add-on should unload its content from the window (window being closed or add-on being deactivated, while the window is still open).
+The `onLoad` function is called when the add-on should load its content into the window (window being opened or the add-on being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the add-on should unload its content from the window (window being closed or add-on being deactivated, while the window is still open).
 
 ```
 // Import any needed modules.
