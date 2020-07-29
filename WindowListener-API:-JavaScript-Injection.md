@@ -15,7 +15,6 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // Load an additional JavaScript file.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-
 function onLoad(isAddonActivationWhileWindowIsOpen) {
   // Conditionally load a script for the windows plattform
   if (Services.appinfo.OS == "WINNT") {
