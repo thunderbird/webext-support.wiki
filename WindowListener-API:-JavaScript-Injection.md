@@ -78,10 +78,6 @@ The above example is simply adding the unique namespace of this injeced object a
 
 ```
 function onUnload(isAddOnShutDown) {
-    // no need to clean up UI on global shutdown
-    if (isAddOnShutDown)
-        return;
-
     // Remove all our added elements which are tagged with a unique classname
     let elements = Array.from(window.document.getElementsByClassName(namespace));
     for (let element of elements) {
