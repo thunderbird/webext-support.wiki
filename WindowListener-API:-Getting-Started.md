@@ -58,7 +58,7 @@ In the background script we will need to call a few methods from the WindowListe
 
 ### WindowListener.registerDefaultPrefs()
 
-Load the default values of your preferences by specifing the relative location of your default file from the root of your extension:
+Load the default values of your preferences by specifing the relative location of your default file from the root of your add-on:
 
 ```
 messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.js")
