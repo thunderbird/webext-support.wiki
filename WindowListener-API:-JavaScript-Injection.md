@@ -11,6 +11,12 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // Load all your JavaScript files.
 // This a 1-to-1 replacement for the script tags in the former overlay files,
 // so keep the same order if multiple files are loaded.
+//
+// Any file-scope code in each of the loaded scripts will be executed immediately.
+// The injected script (this script) will be loaded and executed just before its 
+// onLoad() function is being called, so it does not really matter if you have 
+// dedicated init functions which you call in onLoad(), or if initialization occurs
+// by file-scope code executed during load.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
 // Called on window load or on add-on activation while window is already open.
