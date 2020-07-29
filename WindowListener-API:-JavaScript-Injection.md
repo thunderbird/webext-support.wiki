@@ -47,17 +47,16 @@ To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to 
 ```
 function onLoad(wasAlreadyOpen) { 
     // Load a XUL fragment (providing the needed DTD files as well)
-    let toolbarpalette = window.MozXULElement.parseXULToFragment(`
+    let toolbarbutton = window.MozXULElement.parseXULToFragment(`
         <toolbarbutton id="QuickFolders-skipfolder"
             class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
             oncommand="window.${namespace}.QuickFolders.Interface.onSkipFolder(null);"
-        />
-`, 
-    ["chrome://quickfolders/locale/overlay.dtd"]);
+        />`,
+        ["chrome://quickfolders/locale/overlay.dtd"]);
     // Add the loaded XUL fragment to the document
-    window.document.getElementById("MailToolbarPalette").appendChild(toolbarpalette);
+    window.document.getElementById("MailToolbarPalette").appendChild(toolbarbutton);
 
     // Load a CSS file.
     let styles = window.MozXULElement.parseXULToFragment(`	
