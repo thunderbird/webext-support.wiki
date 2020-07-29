@@ -2,7 +2,7 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad`
 * `onUnload`
 
-The `onLoad` function is called when the window is loaded (or the add-on is being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the window is unloaded (or while the add-on is being deactivated, while the window is still open).
+The `onLoad` function is called when add-on should load its content into the window (window being opened or the add-on being activated while the window is already open, e.g. the main messenger window). The `onUnload` function is called when the add-on should unload its content from the window (window being closed or add-on being deactivated, while the window is still open).
 
 ```
 // Import any needed modules.
@@ -19,16 +19,19 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // by file-scope code executed during load.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-// Called on window load or on add-on activation while window is already open.
-function onLoad(wasAlreadyOpen) {
+// Called whenever this add-on should load its content into the window.
+// The parameter isAddonActivation being true indicates, that the window
+/ itself was already open while the add-on has been activated.
+function onLoad(isAddonActivation) {
   ...
 }
 
-// Called on window unload. The parameter isWindowClosing being true indicates,
-// that UI cleanup can be skipped, as the window is closed by the user or because
-// Thunderbird itself is shutting down. If that parameter is false, any UI
-// modification applied to the window have to be removed.
-function onUnload(isWindowClosing) {
+// Called whenever this add-on should unload its content from the window.
+// The parameter isAddonDeactivation being true indicates,
+// that UI cleanup is requested, as the add-on has been deactivated while
+// the window is still open. If the window is closed by the user or because
+// Thunderbird itself is shutting down, isAddonDeactivation will be false.
+function onUnload(isAddonDeactivation) {
   ...
 }
 ```
@@ -54,7 +57,7 @@ You need to chunk your XUL into grouped pieces and manually add those pieces to 
 To load a CSS files, add a `<html:link rel="stylesheet" href="...">` element to `window.document.documentElement` as shown in following example which is taken from the QuickFolders add-on:
 
 ```
-function onLoad(wasAlreadyOpen) { 
+function onLoad(isAddonActivation) { 
     // Load a XUL fragment (providing the needed DTD files as well)
     let toolbarbutton = window.MozXULElement.parseXULToFragment(`
         <toolbarbutton id="QuickFolders-skipfolder"
@@ -86,12 +89,11 @@ You should either keep track of the `ids` of added elements or attach a unique `
 The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload()` it can remove all of them:
 
 ```
-function onUnload(isWindowClosing) {
-    // The parameter isWindowClosing being true indicates,
-    // that UI cleanup can be skipped, as the window is closed by the user or because
-    // Thunderbird itself is shutting down. If that parameter is false, any UI
-    // modification applied to the window have to be removed.
-    if (isWindowClosing)
+function onUnload(isAddonDeactivation) {
+    // The add-on must unload its content (UI) from the window, if the add-on is being deactivated.
+    // This can be skipped if the window is being closed, either by the user or because Thunderbird
+    // itself is shut down.
+    if (!isAddonDeactivation)
       return;
 
     // Remove all our added elements which are tagged with a unique classname
