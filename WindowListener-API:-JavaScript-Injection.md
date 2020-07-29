@@ -1,5 +1,3 @@
-## Prerequisites
-
 The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
 * `onLoad(isAddonActivationWhileWindowIsOpen)`
 * `onUnload(isAddonDeactivationWhileWindowIsOpen)`
@@ -26,7 +24,7 @@ function onLoad(isAddonActivationWhileWindowIsOpen) {
 function onUnload(isAddonDeactivationWhileWindowIsOpen) {
   // Cleaning up the window UI is only needed when the
   // add-on is being deactivated/removed while the window
-  // is still open. It can be skipped otherwise
+  // is still open. It can be skipped otherwise.
   if (!isAddonDeactivationWhileWindowIsOpen) {
     return
   }
@@ -46,17 +44,11 @@ The WindowListener API is _not_ loading the registered script directly into the 
 * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
 * `namespace`: The unique name of the wrapper object your script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the name of the injected wrapper object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
-**Note:** _If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope._
+Using `Services.scriptloader.loadSubScript` allows to load additional JavaScript files into your scope. Any file-scope code in each of the loaded scripts will be executed immediately and any object defined in one of the loaded JavaScript files will be available to JavaScript files loaded later. All loaded JavaScript files will have access to the global objects defined above.
 
-Load all your JavaScript files.
-// This a 1-to-1 replacement for the script tags in the former overlay files,
-// so keep the same order if multiple files are loaded.
-//
-// Any file-scope code in each of the loaded scripts will be executed immediately.
-// The injected script (this script) will be loaded and executed just before its 
-// onLoad() function is being called, so it does not really matter if you have 
-// dedicated init functions which you call in onLoad(), or if initialization occurs
-// by file-scope code executed during load.
+The injected JavaScript file will be loaded and executed just before its `onLoad` function is being called, so it does not really matter if you have dedicated init functions which you call in `onLoad`, or if initialization occurs by file-scope code executed during load.
+
+**Note:** _If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope._
 
 ## onLoad
 
