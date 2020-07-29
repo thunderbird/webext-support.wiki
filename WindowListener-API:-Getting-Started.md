@@ -132,6 +132,7 @@ messenger.WindowListener.registerWindow(
     "chrome://messenger/content/messenger.xul", 
     "chrome://quickfolders/content/scripts/messenger.js");
 ```
+**Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You need to check these things manually now in the injected JavaScript file using `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` and load your content accordingly._
 
 ### WindowListener.registerShutdownScript()
 
