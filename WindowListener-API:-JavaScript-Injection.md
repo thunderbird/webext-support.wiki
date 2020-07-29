@@ -1,36 +1,43 @@
+## Prerequisites
+
 The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
-* `onLoad(isAddonActivation)`
-* `onUnload(isAddonDeactivation)`
+* `onLoad(isAddonActivationWhileWindowIsOpen)`
+* `onUnload(isAddonDeactivationWhileWindowIsOpen)`
 
-The `onLoad` function is called when the add-on should load its content into the window. The parameter `isAddonActivation` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
+The `onLoad` function is called when the add-on should load its content into the window. The parameter `isAddonActivationWhileWindowIsOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
 
-The `onUnload` function is called when the add-on should unload its content from the window. The parameter `isAddonDeactivation` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
+The `onUnload` function is called when the add-on should unload its content from the window. The parameter `isAddonDeactivationWhileWindowIsOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
 ```
 // Import any needed modules.
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
-// Load all your JavaScript files.
-// This a 1-to-1 replacement for the script tags in the former overlay files,
-// so keep the same order if multiple files are loaded.
-//
-// Any file-scope code in each of the loaded scripts will be executed immediately.
-// The injected script (this script) will be loaded and executed just before its 
-// onLoad() function is being called, so it does not really matter if you have 
-// dedicated init functions which you call in onLoad(), or if initialization occurs
-// by file-scope code executed during load.
+// Load an additional JavaScript file.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
 
-function onLoad(isAddonActivation) {
+
+function onLoad(isAddonActivationWhileWindowIsOpen) {
+  // Conditionally load a script for the windows plattform
+  if (Services.appinfo.OS == "WINNT") {
+    Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", this, "UTF-8");
+  }
   ...
 }
 
-function onUnload(isAddonDeactivation) {
+function onUnload(isAddonDeactivationWhileWindowIsOpen) {
+  // Cleaning up the window UI is only needed when the
+  // add-on is being deactivated/removed while the window
+  // is still open. It can be skipped otherwise
+  if (!isAddonDeactivationWhileWindowIsOpen) {
+    return
+  }
   ...
 }
 ```
 
 You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad` and/or `onUnload`.
+
+## Scope and loading of other JavaScript files 
 
 The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on. The following global objects are available in that scope:
 
@@ -41,6 +48,16 @@ The WindowListener API is _not_ loading the registered script directly into the 
 * `namespace`: The unique name of the wrapper object your script is being loaded into. If a call to any of your functions originates from the global window scope, like `on*` handlers in your XUL fragments or callbacks and similar function calls, these calls need to have the full function signature, which includes the name of the injected wrapper object: `window[namespace].*` (see the `oncommand` handler in the example below).
 
 **Note:** _If your script throws errors that some standard function call is not defined, you probably just have to prefix the function call with `window.`, as your script is not executed in the window scope._
+
+Load all your JavaScript files.
+// This a 1-to-1 replacement for the script tags in the former overlay files,
+// so keep the same order if multiple files are loaded.
+//
+// Any file-scope code in each of the loaded scripts will be executed immediately.
+// The injected script (this script) will be loaded and executed just before its 
+// onLoad() function is being called, so it does not really matter if you have 
+// dedicated init functions which you call in onLoad(), or if initialization occurs
+// by file-scope code executed during load.
 
 ## onLoad
 
@@ -83,11 +100,11 @@ You should either keep track of the `ids` of added elements or attach a unique `
 The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload` it can remove all of them:
 
 ```
-function onUnload(isAddonDeactivation) {
+function onUnload(isAddonDeactivationWhileWindowIsOpen) {
     // The add-on must unload its content (UI) from the window, if the add-on is being deactivated.
     // This can be skipped if the window is being closed, either by the user or because Thunderbird
     // itself is shut down.
-    if (!isAddonDeactivation)
+    if (!isAddonDeactivationWhileWindowIsOpen)
       return;
 
     // Remove all our added elements which are tagged with a unique classname
