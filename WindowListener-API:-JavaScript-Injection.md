@@ -50,7 +50,7 @@ The following global objects are available in your add-on scope:
 
 The following helper functions are available in your add-on scope:
 
-* `injectCSS(path)`: Load a CSS file into the window. The CSS will be removed automatically on window unload.
+* `injectCSS(path)`: Load a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject and return a `<html:link rel="stylesheet" href="..." />` object.
 
 ## Loading Additional JavaScript Files
 
