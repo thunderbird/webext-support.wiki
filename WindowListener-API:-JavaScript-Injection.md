@@ -1,10 +1,10 @@
 The WindowListener API will load the registered JavaScript file into the given window and it will be executed in the old "legacy" privileged scope. The WindowListener API expects that these JavaScript files implement at least the following two functions:
-* `onLoad(activationWhileWindowOpen)`
-* `onUnload(deactivationWhileWindowOpen)`
+* `onLoad(activatedWhileWindowOpen)`
+* `onUnload(deactivatedWhileWindowOpen)`
 
-The `onLoad` function is called when the add-on should load its content into the window. The parameter `activationWhileWindowOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
+The `onLoad` function is called when the add-on should load its content into the window. The parameter `activatedWhileWindowOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
 
-The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivationWhileWindowOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
+The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivatedWhileWindowOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
 The following example is once more derived from the QuickFolders add-on:
 ```
@@ -18,15 +18,15 @@ if (Services.appinfo.OS == "WINNT") {
   Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", this, "UTF-8");
 }
 
-function onLoad(activationWhileWindowOpen) {
+function onLoad(activatedWhileWindowOpen) {
   ...
 }
 
-function onUnload(deactivationWhileWindowOpen) {
+function onUnload(deactivatedWhileWindowOpen) {
   // Cleaning up the window UI is only needed when the
   // add-on is being deactivated/removed while the window
   // is still open. It can be skipped otherwise.
-  if (!deactivationWhileWindowOpen) {
+  if (!deactivatedWhileWindowOpen) {
     return
   }
   ...
