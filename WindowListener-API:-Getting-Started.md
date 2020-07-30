@@ -16,7 +16,7 @@ The `skin` and `resource` entries must also be removed, its former usage can be 
 skin quickfolders  classic/1.0 skin/
 resource quickfolders  chrome://quickfolders/content/
 ```
-The `resource` entry is just an alias, so you can replace its usage by the content URL it is pointing to. To access the skin folder after its `skin` entry has been removed, move it into the content folder and and access it via the content URL. The former usage of `chrome://quickfolders/skin/` has to be replaced by `chrome://quickfolders/content/skin`. 
+The `resource` entry is just an alias, so you can replace its usage by the content URL it is pointing to. To access the skin folder after its `skin` entry has been removed, move it into the content folder and access it via the content URL. The former usage of `chrome://quickfolders/skin/` has to be replaced by `chrome://quickfolders/content/skin`. 
 
 **Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
