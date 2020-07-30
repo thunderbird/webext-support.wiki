@@ -141,10 +141,10 @@ Whenever legacy overlay add-ons were disabled, uninstalled or updated, Thunderbi
 * [custom autocomplete components](https://github.com/jobisoft/TbSync/blob/master/content/modules/abAutoComplete.js#L34-L59)
 * other custom XPCOM componets
 
-If you register a shutdown script, it will be executed on add-on shutdown.
+The following example shows the registration of a shutdown script for the QuickFolders add-on:
 
 ```
-messenger.WindowListener.registerShutdownScript("chrome://quicktext/content/scripts/shutdown.js")
+messenger.WindowListener.registerShutdownScript("chrome://quickfolders/content/scripts/shutdown.js")
 ```
 
 ### WindowListener.startListening()
