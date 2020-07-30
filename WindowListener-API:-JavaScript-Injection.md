@@ -84,6 +84,7 @@ function onLoad(isAddonActivation) {
     QuickFolders.init();
 }
 ```
+**Note:** _We are currently evaluating, why the `<html:link />` does not work in TB68. It does work in TB78, where we actually want to use this._
 
 ## onUnload
 
