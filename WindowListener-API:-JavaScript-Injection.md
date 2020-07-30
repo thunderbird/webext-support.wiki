@@ -82,7 +82,8 @@ function onLoad(isAddonActivation) {
     // Add the loaded XUL fragment to the document
     window.document.getElementById("MailToolbarPalette").appendChild(toolbarbutton);
 
-    // Add a CSS file
+    // Add a CSS file using the injectCSS helper function. The added CSS
+    // will be automatically removed on window unload.
     injectCSS("chrome://quickfolders/content/style.css");
 
     // Call a function provided by the loaded JavaScript file.
