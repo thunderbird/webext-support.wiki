@@ -6,18 +6,19 @@ The `onLoad` function is called when the add-on should load its content into the
 
 The `onUnload` function is called when the add-on should unload its content from the window. The parameter `isAddonDeactivationWhileWindowIsOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
+The following example is once more derived from the QuickFolders add-on:
 ```
 // Import any needed modules.
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 // Load an additional JavaScript file.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", this, "UTF-8");
+// Conditionally load a script for the windows plattform
+if (Services.appinfo.OS == "WINNT") {
+  Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", this, "UTF-8");
+}
 
 function onLoad(isAddonActivationWhileWindowIsOpen) {
-  // Conditionally load a script for the windows plattform
-  if (Services.appinfo.OS == "WINNT") {
-    Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", this, "UTF-8");
-  }
   ...
 }
 
