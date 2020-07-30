@@ -36,7 +36,7 @@ function onUnload(deactivatedWhileWindowOpen) {
 
 You can define more custom functions in this file. You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad` and/or `onUnload`.
 
-## Scope and loading of other JavaScript files 
+## The Add-on Scope
 
 The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on.
 
@@ -52,7 +52,9 @@ The following helper functions are available in your add-on scope:
 
 * `injectCSS(path)`: Load a CSS file into the window. The CSS will be removed automatically on window unload.
 
-Using `Services.scriptloader.loadSubScript` allows to load additional JavaScript files into your scope. Any file-scope code in each of the loaded scripts will be executed immediately and any object defined in one of the loaded JavaScript files will be available to JavaScript files loaded later. All loaded JavaScript files will have access to the global objects defined above.
+## Loading Additional JavaScript Files
+
+Use `Services.scriptloader.loadSubScript` to load additional JavaScript files into your add-on scope. Any file-scope code in each of the loaded scripts will be executed immediately and any object defined in one of the loaded JavaScript files will be available to JavaScript files loaded later. All loaded JavaScript files will have access to the global objects defined above.
 
 The injected JavaScript file will be loaded and executed just before its `onLoad` function is being called, so it does not really matter if you have dedicated init functions which you call in `onLoad`, or if initialization occurs by file-scope code executed during load.
 
@@ -70,11 +72,11 @@ To add CSS files to the window, use the `injectCSS` helper function available to
 function onLoad(isAddonActivation) { 
     // Load a XUL fragment (providing the needed DTD files as well)
     let toolbarbutton = window.MozXULElement.parseXULToFragment(`
-        <toolbarbutton id="QuickFolders-skipfolder"
+        <toolbarbutton id="skipfolder"
             class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
-            oncommand="window.${namespace}.QuickFolders.Interface.onSkipFolder(null);"
+            oncommand="window.${namespace}.QuickFolders.onSkipFolder();"
         />`,
         ["chrome://quickfolders/locale/overlay.dtd"]);
     // Add the loaded XUL fragment to the document
