@@ -50,7 +50,8 @@ The following global objects are available in your add-on scope:
 
 The following helper functions are available in your add-on scope:
 
-* `injectCSS(path)`: Load a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject and return a `<html:link rel="stylesheet" href="..." />` object.
+* `injectCSS(path)`: Inject a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject and return a `<html:link rel="stylesheet" href="..." />` object.
+* `injectElements(xulString, arrayOfDtfFiles)`: Inject a XUL string defining one or more elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload. 
 
 ## Loading Additional JavaScript Files
 
@@ -64,23 +65,23 @@ The injected JavaScript file will be loaded and executed just before its `onLoad
 
 In `onLoad` you can inject your XUL content and load CSS files. 
 
-You need to chunk your XUL into grouped pieces and manually add those pieces to the document using the built-in `window.MozXULElement.parseXULToFragment()` function as seen in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+To add XUL elements to the window, use the `injectElements` helper function available to your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
 To add CSS files to the window, use the `injectCSS` helper function available to your add-on scope as shown in following example which is taken from the QuickFolders add-on:
 
 ```
 function onLoad(isAddonActivation) { 
-    // Load a XUL fragment (providing the needed DTD files as well)
-    let toolbarbutton = window.MozXULElement.parseXULToFragment(`
+    // Inject a XUL fragment (providing the needed DTD files as well)
+    // using the injectElements helper function. The added elements
+    // will be automatically removed on window unload.
+    injectElements(`
         <toolbarbutton id="skipfolder"
-            class="${namespace} toolbarbutton-1 chromeclass-toolbar-additional"
+            class="toolbarbutton-1 chromeclass-toolbar-additional"
             label="&quickfolders.toolbar.skip;" 
             tooltiptext="&qf.tooltip.skipUnreadFolder;" 
             oncommand="window.${namespace}.QuickFolders.onSkipFolder();"
         />`,
         ["chrome://quickfolders/locale/overlay.dtd"]);
-    // Add the loaded XUL fragment to the document
-    window.document.getElementById("MailToolbarPalette").appendChild(toolbarbutton);
 
     // Add a CSS file using the injectCSS helper function. The added CSS
     // will be automatically removed on window unload.
@@ -92,22 +93,4 @@ function onLoad(isAddonActivation) {
 ```
 ## onUnload
 
-You should either keep track of the `ids` of added elements or attach a unique `class` to all added elements, as you must clean up after yourself: You have to remove all added elements when `onUnload` is called.
-
-The above example is simply adding the unique namespace of this injeced object as an additional class to all added elements. In `onUnload` it can remove all of them:
-
-```
-function onUnload(isAddonDeactivationWhileWindowIsOpen) {
-    // The add-on must unload its content (UI) from the window, if the add-on is being deactivated.
-    // This can be skipped if the window is being closed, either by the user or because Thunderbird
-    // itself is shut down.
-    if (!isAddonDeactivationWhileWindowIsOpen)
-      return;
-
-    // Remove all our added elements which are tagged with a unique classname
-    let elements = Array.from(window.document.getElementsByClassName(namespace));
-    for (let element of elements) {
-        element.remove();
-    }
-}
-```
+All added UI elements have to be removed, when `onUnload` is called. Elements added via the helper functions `injectCSS` and `injectElements` will be removed automatically. You can use `onUnload` also for any other cleanup, e.g. removing observers.
