@@ -108,8 +108,7 @@ function onLoad(isAddonActivation) {
     class="menuitem-iconic"
     insertafter="context-quickFoldersIcon"
     oncommand="window.${namespace}.QuickFolders.onRemoveIcon();"/>
-`,
-        ["chrome://quickfolders/locale/overlay.dtd"]);
+`, ["chrome://quickfolders/locale/overlay.dtd"]);
 
     // Add a CSS file using the injectCSS helper function. The added CSS
     // will be automatically removed on window unload.
