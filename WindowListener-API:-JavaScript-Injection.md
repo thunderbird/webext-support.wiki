@@ -51,7 +51,7 @@ The following global objects are available in your add-on scope:
 The following helper functions are available in your add-on scope:
 
 * `injectCSS(path)`: Inject a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject and return a `<html:link rel="stylesheet" href="..." />` object.
-* `injectElements(xulString, arrayOfDtfFiles)`: Inject a XUL string defining one or more elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload. 
+* `injectElements(xulString, arrayOfDtdFiles)`: Inject a XUL fragment generated from the provided XUL string containing one or more XUL elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload. 
 
 ## Loading Additional JavaScript Files
 
