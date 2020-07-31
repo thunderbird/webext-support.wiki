@@ -67,7 +67,7 @@ In `onLoad` you can inject your XUL content and load CSS files.
 
 To add XUL elements to the window, use the `injectElements` helper function available to your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
-To add CSS files to the window, use the `injectCSS` helper function available to your add-on scope as shown in following example which is taken from the QuickFolders add-on:
+To add CSS files to the window, use the `injectCSS` helper function available to your add-on scope as shown in the following example which is taken from the QuickFolders add-on:
 
 ```
 function onLoad(isAddonActivation) { 
