@@ -2,7 +2,7 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad(activatedWhileWindowOpen)`
 * `onUnload(deactivatedWhileWindowOpen)`
 
-The `onLoad` function is called when the add-on should load its content into the window. The parameter `activatedWhileWindowOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open, e.g. the main messenger window.
+The `onLoad` function is called when the add-on should load its content into the window. The parameter `activatedWhileWindowOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open.
 
 The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivatedWhileWindowOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
