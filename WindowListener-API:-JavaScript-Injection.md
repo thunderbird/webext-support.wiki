@@ -75,12 +75,40 @@ function onLoad(isAddonActivation) {
     // using the injectElements helper function. The added elements
     // will be automatically removed on window unload.
     injectElements(`
-        <toolbarbutton id="skipfolder"
-            class="toolbarbutton-1 chromeclass-toolbar-additional"
-            label="&quickfolders.toolbar.skip;" 
-            tooltiptext="&qf.tooltip.skipUnreadFolder;" 
-            oncommand="window.${namespace}.QuickFolders.onSkipFolder();"
-        />`,
+<toolbarpalette id="MailToolbarPalette">
+    <toolbarbutton id="QuickFolders-toolbar-button" 
+      class="toolbarbutton-1 chromeclass-toolbar-additional"
+      label="&qf.toolbar.quickfolders.toolbar;" 
+      tooltiptext="&qf.toolbar.quickfolders.toolbar;"
+      oncommand="window.${namespace}.QuickFolders.toggleToolbar();"
+      checked="true"
+      />
+    <toolbarbutton id="QuickFolders-createfolder" 
+      class="toolbarbutton-1 chromeclass-toolbar-additional"
+      label="&quickfolders.toolbar.newsubfolder;" 
+      tooltiptext="&quickfolders.toolbar.newsubfolder;" 
+      oncommand="window.${namespace}.QuickFolders.onCreateInstantFolder();"
+      />
+    <toolbarbutton id="QuickFolders-skipfolder"
+      class="toolbarbutton-1 chromeclass-toolbar-additional"
+      label="&quickfolders.toolbar.skip;" 
+      tooltiptext="&qf.tooltip.skipUnreadFolder;" 
+      oncommand="window.${namespace}.QuickFolders.onSkipFolder();"
+      />
+</toolbarpalette>
+<menuitem id="context-quickFoldersIcon"
+    label="&qf.foldercontextmenu.quickfolders.customizeIcon;"
+    tag="qfIconAdd"
+    class="menuitem-iconic"
+    insertafter="folderPaneContext-properties"
+    oncommand="window.${namespace}.QuickFolders.onSelectIcon();"/>
+<menuitem id="context-quickFoldersRemoveIcon"
+    label="&qf.foldercontextmenu.quickfolders.removeIcon;"
+    tag="qfIconRemove"
+    class="menuitem-iconic"
+    insertafter="context-quickFoldersIcon"
+    oncommand="window.${namespace}.QuickFolders.onRemoveIcon();"/>
+`,
         ["chrome://quickfolders/locale/overlay.dtd"]);
 
     // Add a CSS file using the injectCSS helper function. The added CSS
