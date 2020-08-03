@@ -107,7 +107,8 @@ function onLoad(isAddonActivation) {
     // will be automatically removed on window unload.
     WL.injectCSS("chrome://quickfolders/content/style.css");
 
-    // Call a function provided by the loaded JavaScript file.
+    // Call a function provided a JavaScript file loaded into the
+    // global window object.
     window.QuickFolders.init();
 }
 ```
