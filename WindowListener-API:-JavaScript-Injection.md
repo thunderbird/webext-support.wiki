@@ -38,7 +38,7 @@ You can define more custom functions in this file. You do not need to define any
 
 ## The Add-on Scope
 
-**Note:** _We are currently evaluating a different injection concept as described in this [issue](https://github.com/thundernest/addon-developer-support/issues/8#issuecomment-667636100), which is not using the namespace introduced below. The guide has not been updated yet, but it appears the approach explained in the issue requires less changes to your XUL and JavaScript sources._
+**Note:** _We are currently evaluating a different injection concept, which is not using the namespace introduced below. The guide has not been updated yet, but it appears the approach explained in the [issue](https://github.com/thundernest/addon-developer-support/issues/8#issuecomment-667636100) requires less changes to your XUL and JavaScript sources._
 
 The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on.
 
