@@ -70,7 +70,7 @@ This isolates your loaded JavaScript inside your protected add-on scope and it c
 ```
 This will load your JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object, do not add all your functions and members directly to the window scope. Most add-ons already obey this rule. By loading your JavaScript directly into the window scope, you probably do not have to adjust your XUL or your JavaScript code to get it running using the WindowListener API.
 
-However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the injected script is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.`to your function calls in `onLoad` and `onUnload`.
+However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
 
 _You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and that should not be made available to other add-ons by injecting it into the window scope._
 
