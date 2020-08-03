@@ -54,7 +54,7 @@ The following global objects are available in your add-on scope:
 
 Use `Services.scriptloader.loadSubScript` to load additional JavaScript files. Any file-scope code in each of the loaded scripts will be executed immediately and any object defined in one of the loaded JavaScript files will be available to JavaScript files loaded later.
 
-The injected JavaScript file will be loaded and executed just before its `onLoad` function is being called, so it does not really matter if you have dedicated init functions which you call in `onLoad`, or if initialization occurs by file-scope code executed during load of the JavaScript file.
+The registered JavaScript file will be loaded and executed just before its `onLoad` function is being called, so it does not really matter if you have dedicated init functions which you call in `onLoad`, or if initialization occurs by file-scope code of additionally loaded JavaScript files.
 
 There are two different concepts for loading additional Javascript files:
 
