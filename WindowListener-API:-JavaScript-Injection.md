@@ -2,9 +2,9 @@ The WindowListener API will load the registered JavaScript file into the given w
 * `onLoad(activatedWhileWindowOpen)`
 * `onUnload(deactivatedWhileWindowOpen)`
 
-The `onLoad` function is called when the add-on should load its content into the window. The parameter `activatedWhileWindowOpen` indicates wether the load request is caused by the window being opened or by the add-on being activated while the window is already open.
+The `onLoad` function is called when the add-on should load its content into the window. The parameter `activatedWhileWindowOpen` indicates whether the load request is caused by the window being opened or by the add-on being activated while the window is already open.
 
-The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivatedWhileWindowOpen` indicates wether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
+The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivatedWhileWindowOpen` indicates whether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
 The following example is once more derived from the QuickFolders add-on:
 ```
@@ -14,7 +14,7 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 // Load an additional JavaScript file.
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", window, "UTF-8");
 
-// Conditionally load a JavaScript file for the windows plattform
+// Conditionally load a JavaScript file for the windows platform
 if (Services.appinfo.OS == "WINNT") {
   Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", window, "UTF-8");
 }
@@ -44,11 +44,11 @@ The following global objects are available in your add-on scope:
 
 * `window`: A reference to the parent `window` object of the opened window.
 * `document`: An alias for `window.document`.
-* `WL`: An object which holds a few helper objetcs and functions:
+* `WL`: An object which holds a few helper objects and functions:
    * `extension`: The `extension` object of your add-on. It is partially covered in the [MailExtension API documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html#using-folder-and-message-types) and provides access to a lot of helpful methods to interact with MailExtension APIs, such as `messageManager`, `folderManager`, `windowManager`, `tabManager` and `localeData`. You probably do not need it in your first conversion step.
   * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
   * `injectCSS(path)`: Inject a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject (and return a reference to) a `<html:link rel="stylesheet" href="..." />` object.
-  * `injectElements(xulString, arrayOfDtdFiles)`: Inject a XUL fragment generated from the provided XUL string containing one or more XUL elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload. 
+  * `injectElements(xulString, arrayOfDtdFiles)`: Inject a XUL fragment generated from the provided XUL string containing one or more XUL elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload.
 
 ## Loading Additional JavaScript Files
 
@@ -70,21 +70,21 @@ This isolates your loaded JavaScript inside your protected add-on scope and it c
 ```
 This will load your JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object, do not add all your functions and members directly to the window scope. Most add-ons already obey this rule. By loading your JavaScript directly into the window scope, you probably do not have to adjust your XUL or your JavaScript code to get it running using the WindowListener API.
 
-However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the injected script is running inside your protected add-on scope. To access your functions loaded into the window scopy, you need to prepend `window.`to your function calls in `onLoad` and `onUnload`.
+However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the injected script is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.`to your function calls in `onLoad` and `onUnload`.
 
 _You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and that should not be made available to other add-ons by injecting it into the window scope._
 
 
 ## onLoad
 
-In `onLoad` you can inject your XUL content and load CSS files. 
+In `onLoad` you can inject your XUL content and load CSS files.
 
 To add XUL elements to the window, use the `injectElements` helper function available to your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
 To add CSS files to the window, use the `injectCSS` helper function available from the global `WL` object in your add-on scope as shown in the following example which is taken from the QuickFolders add-on:
 
 ```
-function onLoad(isAddonActivation) { 
+function onLoad(isAddonActivation) {
     // Inject a XUL fragment (providing the needed DTD files as well)
     // using the injectElements helper function. The added elements
     // will be automatically removed on window unload.
