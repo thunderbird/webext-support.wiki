@@ -72,7 +72,7 @@ This will load your JavaScript code into the global window object, like it was d
 
 However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
 
-_You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and that should not be made available to other add-ons by injecting it into the window scope._
+_You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and other sensitive information that should not be made available to other add-ons by injecting it into the window scope._
 
 
 ## onLoad
