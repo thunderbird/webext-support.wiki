@@ -58,12 +58,6 @@ The registered JavaScript file will be loaded and executed just before its `onLo
 
 There are two different concepts for loading additional Javascript files:
 
-**Load your JavaScript into your protected add-on scope:**
-```
-  Services.scriptloader.loadSubScript("chrome://path/file.js", this, "UTF-8");
-```
-This isolates your loaded JavaScript inside your protected add-on scope and it can be accessed from within the `onLoad` and `onUnload` functions. Your JavaScript will _not_ be directly reachable from the global window scope, e.g from `on*` handlers from your injected XUL elements. You would need to change your code and provide the full function signature to your protected scope by prepending `window[WL.scopeName].` to your function calls. Since your code is not running in the global window scope, you also do not have direct access to standard functions like `btoa()`. You can access those by specifying the window scope, e.g. `window.btoa()`.
-
 **Load your JavaScript into the `window` object:**
 ```
   Services.scriptloader.loadSubScript("chrome://path/file.js", window, "UTF-8");
@@ -73,6 +67,12 @@ This will load your JavaScript code into the global window object, like it was d
 However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
 
 _You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and other sensitive information that should not be made available to other add-ons by injecting it into the window scope._
+
+**Load your JavaScript into your protected add-on scope:**
+```
+  Services.scriptloader.loadSubScript("chrome://path/file.js", this, "UTF-8");
+```
+This isolates your loaded JavaScript inside your protected add-on scope and it can be accessed from within the `onLoad` and `onUnload` functions. Your JavaScript will _not_ be directly reachable from the global window scope, e.g from `on*` handlers from your injected XUL elements. You would need to change your code and provide the full function signature to your protected scope by prepending `window[WL.scopeName].` to your function calls. Since your code is not running in the global window scope, you also do not have direct access to standard functions like `btoa()`. You can access those by specifying the window scope, e.g. `window.btoa()`.
 
 
 ## onLoad
