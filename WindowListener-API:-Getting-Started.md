@@ -65,7 +65,7 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the QuickFolders add-on:
+Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the QuickFolders add-on:
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
