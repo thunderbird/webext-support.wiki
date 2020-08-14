@@ -6,17 +6,15 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 
 * `content`
 * `locale`
+* `resource`
 * `overlay`
 * `style`
 
 Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. 
 
-The `skin` and `resource` entries must also be removed, its former usage can be replaced by the `content` entry. For example the QuickFolders add-on had to remove the following entries:
-```
-skin quickfolders  classic/1.0 skin/
-resource quickfolders  chrome://quickfolders/content/
-```
-The `resource` entry is just an alias, so you can replace its usage by the content URL it is pointing to. To access the skin folder after its `skin` entry has been removed, move it into the content folder and access it via the content URL. The former usage of `chrome://quickfolders/skin/` has to be replaced by `chrome://quickfolders/content/skin/`. 
+The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. 
+
+For example the QuickFolders add-on moved its skin folder into its content folder and replaced the former usage of `chrome://quickfolders/skin/` by `chrome://quickfolders/content/skin/`. 
 
 **Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
