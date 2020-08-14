@@ -7,7 +7,7 @@ To support developers, we created these wrapper APIs which do not require all of
 | Description     | API |
 | --------------------------------------- | ----------- |
 | Update a Legacy Bootstrap WebExtension  | [BootstrapLoader v1.1](https://github.com/thundernest/addon-developer-support/wiki/Using-the-BootstrapLoader-API-to-convert-a-Legacy-Bootstrap-WebExtension-into-a-MailExtension-for-Thunderbird-78)      |
-| Update a Legacy Overlay WebExtension    | [WindowListener v1.12](https://github.com/thundernest/addon-developer-support/wiki/Using-the-WindowListener-API-to-convert-a-Legacy-Overlay-WebExtension-into-a-MailExtension-for-Thunderbird-78)           |  
+| Update a Legacy Overlay WebExtension    | [WindowListener v1.14](https://github.com/thundernest/addon-developer-support/wiki/Using-the-WindowListener-API-to-convert-a-Legacy-Overlay-WebExtension-into-a-MailExtension-for-Thunderbird-78)           |  
 
 _Please note: Updating with these wrapper APIs should only be the first step, as they are [experimental APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html) which are only a temporary solution. We encourage and try to help add-on developers to continue the upgrade process to a pure MailExtension. After the initial conversion we will create little update tutorials, to get the legacy components out piece by piece._
 
