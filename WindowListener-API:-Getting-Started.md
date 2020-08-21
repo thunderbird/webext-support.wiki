@@ -12,9 +12,19 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 
 Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. 
 
-The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. 
+The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. For example the [Quicktext add-on replaced](https://github.com/jobisoft/quicktext/commit/6316f2e6aa48bd2062976b28a7ac00154477772e) its `skin` entry:
 
-For example the QuickFolders add-on moved its skin folder into its content folder and replaced the former usage of `chrome://quickfolders/skin/` by `chrome://quickfolders/content/skin/`. 
+```
+skin      quicktext  classic/1.0  chrome/skin/
+```
+
+by the following `resource` entry:
+
+```
+resource  quicktext               chrome/
+```
+
+and replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/skin/`. 
 
 **Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
@@ -65,34 +75,19 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the QuickFolders add-on:
+Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the Quicktext add-on:
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
-  ["content", "quickfolders",           "chrome/content/"],
-  ["locale",  "quickfolders", "en-US",  "chrome/locale/en-US/"],
-  ["locale",  "quickfolders", "ca",     "chrome/locale/ca/"],
-  ["locale",  "quickfolders", "de",     "chrome/locale/de/"],
-  ["locale",  "quickfolders", "es-MX",  "chrome/locale/es-MX/"],
-  ["locale",  "quickfolders", "es",     "chrome/locale/es/"],
-  ["locale",  "quickfolders", "fr",     "chrome/locale/fr/"],
-  ["locale",  "quickfolders", "hu-HU",  "chrome/locale/hu-HU/"],
-  ["locale",  "quickfolders", "it",     "chrome/locale/it/"],
-  ["locale",  "quickfolders", "ja-JP",  "chrome/locale/ja-JP/"],
-  ["locale",  "quickfolders", "nl",     "chrome/locale/nl/"],
-  ["locale",  "quickfolders", "pl",     "chrome/locale/pl/"],
-  ["locale",  "quickfolders", "pt-BR",  "chrome/locale/pt-BR/"],
-  ["locale",  "quickfolders", "ru",     "chrome/locale/ru/"],
-  ["locale",  "quickfolders", "sl-SI",  "chrome/locale/sl-SI/"],
-  ["locale",  "quickfolders", "sr",     "chrome/locale/sr/"],
-  ["locale",  "quickfolders", "sv-SE",  "chrome/locale/sv-SE/"],
-  ["locale",  "quickfolders", "vi",     "chrome/locale/vi/"],
-  ["locale",  "quickfolders", "zh-CN",  "chrome/locale/zh-CN/"],
-  ["locale",  "quickfolders", "zh-CHS", "chrome/locale/zh-CN/"],
-  ["locale",  "quickfolders", "zh",     "chrome/locale/zh/"],
-  ["locale",  "quickfolders", "zh-CHT", "chrome/locale/zh/"],
-  ["locale",  "quickfolders", "zh-TW",  "chrome/locale/zh/"]
-]);
+  ["content", "quicktext",           "chrome/content/"],
+  ["locale",  "quicktext", "en-US",  "chrome/locale/en-US/"],
+  ["locale",  "quicktext", "ca",     "chrome/locale/ca/"],
+  ["locale",  "quicktext", "de",     "chrome/locale/de/"],
+  ["locale",  "quicktext", "es-MX",  "chrome/locale/es-MX/"],
+  ["locale",  "quicktext", "es",     "chrome/locale/es/"],
+  ["locale",  "quicktext", "fr",     "chrome/locale/fr/"],
+  ["locale",  "quicktext", "hu-HU",  "chrome/locale/hu-HU/"]
+);
 ```
 The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. 
 
@@ -101,7 +96,7 @@ The `overlay` and `style` entries are not handled here but in the `registerWindo
 If your options page was defined in the removed `legacy` entry in your `manifest.json` file, you can re-register it via a call to:
 
 ```
-  messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xul")
+  messenger.WindowListener.registerOptionsPage("chrome://quicktext/content/options.xul")
 ```
 This re-adds an entry for your add-on to the add-on options menu. The icon defined in your `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your `manifest.json` file, add an icon entry like the following one:
 
@@ -117,18 +112,18 @@ If defined, the 16px icon is used. Otherwise a downscaled version of the smalest
 
 Add a call to `registerWindow()` to your background script for each `style` or `overlay` entry of your legacy `chrome.manifest` file
 ```
-overlay chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.xul
-style chrome://messenger/content/messenger.xul chrome://quickfolders/content/messenger.css
+overlay chrome://messenger/content/messenger.xul chrome://quicktext/content/messenger.xul
+style chrome://messenger/content/messenger.xul chrome://quicktext/content/messenger.css
 ```
 
 Each window URL may only be registered *once* and for each window URL only one JavaScript file may be registered. If you had defined multiple overlays and/or styles for the same window URL, you have to load all those items from the injected JavaScript file now (explained in the [next section](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection)).
 
-Example taken from the QuickFolders add-on:
+Example taken from the Quicktext add-on:
 
 ```
 messenger.WindowListener.registerWindow(
     "chrome://messenger/content/messenger.xul", 
-    "chrome://quickfolders/content/scripts/messenger.js");
+    "chrome://quicktext/content/scripts/messenger.js");
 ```
 **Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You need to check these things manually now in the injected JavaScript file using `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` and load your content accordingly._
 
@@ -139,10 +134,10 @@ Whenever legacy overlay add-ons were disabled, uninstalled or updated, Thunderbi
 * [custom autocomplete components](https://github.com/jobisoft/TbSync/blob/master/content/modules/abAutoComplete.js#L34-L59)
 * other custom XPCOM componets
 
-The following example shows the registration of a shutdown script for the QuickFolders add-on:
+The following example shows the registration of a shutdown script for the Quicktext add-on:
 
 ```
-messenger.WindowListener.registerShutdownScript("chrome://quickfolders/content/scripts/shutdown.js")
+messenger.WindowListener.registerShutdownScript("chrome://quicktext/content/scripts/shutdown.js")
 ```
 
 ### WindowListener.startListening()
