@@ -6,17 +6,17 @@ The `onLoad` function is called when the add-on should load its content into the
 
 The `onUnload` function is called when the add-on should unload its content from the window. The parameter `deactivatedWhileWindowOpen` indicates whether the unload request is caused by the window being closed or by the add-on being deactivated, while the window is still open (which requires removal of all UI modifications).
 
-The following example is once more derived from the QuickFolders add-on:
+The following example is once more derived from the Quicktext add-on:
 ```
 // Import any needed modules.
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 // Load an additional JavaScript file.
-Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", window, "UTF-8");
+Services.scriptloader.loadSubScript("chrome://quicktext/content/quicktext.js", window, "UTF-8");
 
 // Conditionally load a JavaScript file for the windows platform
 if (Services.appinfo.OS == "WINNT") {
-  Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders_windows.js", window, "UTF-8");
+  Services.scriptloader.loadSubScript("chrome://quicktext/content/quicktext_windows.js", window, "UTF-8");
 }
 
 function onLoad(activatedWhileWindowOpen) {
@@ -81,7 +81,7 @@ In `onLoad` you can inject your XUL content and load CSS files.
 
 To add XUL elements to the window, use the `injectElements` helper function available to your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
-To add CSS files to the window, use the `injectCSS` helper function available from the global `WL` object in your add-on scope as shown in the following example which is taken from the QuickFolders add-on (using the inject-into-global-window-object concept):
+To add CSS files to the window, use the `injectCSS` helper function available from the global `WL` object in your add-on scope as shown in the following example which is taken from the Quicktext add-on (using the inject-into-global-window-object concept):
 
 ```
 function onLoad(isAddonActivation) {
@@ -89,27 +89,27 @@ function onLoad(isAddonActivation) {
     // using the injectElements helper function. The added elements
     // will be automatically removed on window unload.
     WL.injectElements(`
-<menuitem id="context-quickFoldersIcon"
-    label="&qf.foldercontextmenu.quickfolders.customizeIcon;"
+<menuitem id="context-quicktextIcon"
+    label="&qf.foldercontextmenu.quicktext.customizeIcon;"
     tag="qfIconAdd"
     class="menuitem-iconic"
     insertafter="folderPaneContext-properties"
-    oncommand="QuickFolders.onSelectIcon();"/>
-<menuitem id="context-quickFoldersRemoveIcon"
-    label="&qf.foldercontextmenu.quickfolders.removeIcon;"
+    oncommand="Quicktext.onSelectIcon();"/>
+<menuitem id="context-quicktextRemoveIcon"
+    label="&qf.foldercontextmenu.quicktext.removeIcon;"
     tag="qfIconRemove"
     class="menuitem-iconic"
-    insertafter="context-quickFoldersIcon"
-    oncommand="QuickFolders.onRemoveIcon();"/>
-`, ["chrome://quickfolders/locale/overlay.dtd"]);
+    insertafter="context-quicktextIcon"
+    oncommand="Quicktext.onRemoveIcon();"/>
+`, ["chrome://quicktext/locale/overlay.dtd"]);
 
     // Add a CSS file using the injectCSS helper function. The added CSS
     // will be automatically removed on window unload.
-    WL.injectCSS("chrome://quickfolders/content/style.css");
+    WL.injectCSS("chrome://quicktext/content/style.css");
 
     // Call a function provided a JavaScript file loaded into the
     // global window object.
-    window.QuickFolders.init();
+    window.Quicktext.init();
 }
 ```
 ## onUnload
