@@ -12,7 +12,7 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 
 Entries like `category`, `interfaces`, `component` and `contract` have to be replaced by JavaScript implementations. The [update guide](https://developer.thunderbird.net/add-ons/updating/tb78#replacing-chrome-manifest) contains information on how to do that. 
 
-The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. For example the [Quicktext add-on replaced](https://github.com/jobisoft/quicktext/commit/6316f2e6aa48bd2062976b28a7ac00154477772e) its `skin` entry:
+The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. For example the [Quicktext add-on replaced](https://github.com/jobisoft/quicktext/commit/6316f2e6aa48bd2062976b28a7ac00154477772e) its `skin` entry
 
 ```
 skin      quicktext  classic/1.0  chrome/skin/
@@ -24,7 +24,7 @@ by the following `resource` entry:
 resource  quicktext               chrome/
 ```
 
-and replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/skin/`. 
+It also replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/skin/`. 
 
 **Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
