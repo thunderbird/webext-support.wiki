@@ -6,11 +6,23 @@ First you need to check the content of your legacy `chrome.manifest` file. The f
 
 * `content`
 * `locale`
-
-Entries like `category`, `interfaces`, `component`, `contract`, `overlay` and `style` where already not supported by bootstrapped add-ons and should not exist in your `chrome.manifest` file. The following entries should be replaced by `content` entries:
-
-* `skin` 
 * `resource`
+
+Entries like `category`, `interfaces`, `component`, `contract`, `overlay` and `style` where already not supported by bootstrapped add-ons and should not exist in your `chrome.manifest` file. The `skin` entries must also be removed, its former usage can be replaced by `content` or `resource` entries. For example the [Quicktext add-on replaced](https://github.com/jobisoft/quicktext/commit/6316f2e6aa48bd2062976b28a7ac00154477772e) its `skin` entry:
+
+```
+skin      quicktext  classic/1.0  chrome/skin/
+```
+
+by the following `resource` entry:
+
+```
+resource  quicktext               chrome/
+```
+
+and replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/skin/`. 
+
+**Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
 Make sure your add-on is still working in Thunderbird 68 after this first step has been completed. Check all usages of icons and if all XUL documents work as expected.
 
