@@ -62,34 +62,19 @@ In the background script we will need to call a few methods from the BootstrapLo
 
 ### BootstrapLoader.registerChromeUrl()
 
-Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. Example taken from the QuickFolders add-on:
+Register the `content` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. Example taken from the Quicktext add-on:
 
 ```
 messenger.BootstrapLoader.registerChromeUrl([ 
-  ["content", "quickfolders",           "chrome/content/"],
-  ["locale",  "quickfolders", "en-US",  "chrome/locale/en-US/"],
-  ["locale",  "quickfolders", "ca",     "chrome/locale/ca/"],
-  ["locale",  "quickfolders", "de",     "chrome/locale/de/"],
-  ["locale",  "quickfolders", "es-MX",  "chrome/locale/es-MX/"],
-  ["locale",  "quickfolders", "es",     "chrome/locale/es/"],
-  ["locale",  "quickfolders", "fr",     "chrome/locale/fr/"],
-  ["locale",  "quickfolders", "hu-HU",  "chrome/locale/hu-HU/"],
-  ["locale",  "quickfolders", "it",     "chrome/locale/it/"],
-  ["locale",  "quickfolders", "ja-JP",  "chrome/locale/ja-JP/"],
-  ["locale",  "quickfolders", "nl",     "chrome/locale/nl/"],
-  ["locale",  "quickfolders", "pl",     "chrome/locale/pl/"],
-  ["locale",  "quickfolders", "pt-BR",  "chrome/locale/pt-BR/"],
-  ["locale",  "quickfolders", "ru",     "chrome/locale/ru/"],
-  ["locale",  "quickfolders", "sl-SI",  "chrome/locale/sl-SI/"],
-  ["locale",  "quickfolders", "sr",     "chrome/locale/sr/"],
-  ["locale",  "quickfolders", "sv-SE",  "chrome/locale/sv-SE/"],
-  ["locale",  "quickfolders", "vi",     "chrome/locale/vi/"],
-  ["locale",  "quickfolders", "zh-CN",  "chrome/locale/zh-CN/"],
-  ["locale",  "quickfolders", "zh-CHS", "chrome/locale/zh-CN/"],
-  ["locale",  "quickfolders", "zh",     "chrome/locale/zh/"],
-  ["locale",  "quickfolders", "zh-CHT", "chrome/locale/zh/"],
-  ["locale",  "quickfolders", "zh-TW",  "chrome/locale/zh/"]
-]);
+  ["content", "quicktext",           "chrome/content/"],
+  ["locale",  "quicktext", "en-US",  "chrome/locale/en-US/"],
+  ["locale",  "quicktext", "ca",     "chrome/locale/ca/"],
+  ["locale",  "quicktext", "de",     "chrome/locale/de/"],
+  ["locale",  "quicktext", "es-MX",  "chrome/locale/es-MX/"],
+  ["locale",  "quicktext", "es",     "chrome/locale/es/"],
+  ["locale",  "quicktext", "fr",     "chrome/locale/fr/"],
+  ["locale",  "quicktext", "hu-HU",  "chrome/locale/hu-HU/"]
+);
 ```
 
 ### BootstrapLoader.registerBootstrapScript()
