@@ -79,9 +79,9 @@ This isolates your loaded JavaScript inside your protected add-on scope and it c
 
 In `onLoad` you can inject your XUL content and load CSS files.
 
-To add XUL elements to the window, use the `injectElements` helper function available to your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
+To add XUL elements to the window, use the `injectElements` helper function available from the `WL` object in your add-on scope as shown in the example below. Its first parameter is the XUL string, the second parameter is an array of DTD locale files, which should be used when parsing the XUL string. You should be able to reuse your current XUL without changes while still working with Thunderbird 68.
 
-To add CSS files to the window, use the `injectCSS` helper function available from the global `WL` object in your add-on scope as shown in the following example which is taken from the Quicktext add-on (using the inject-into-global-window-object concept):
+To add CSS files to the window, use the `injectCSS` helper function available from the `WL` object in your add-on scope as shown in the following example which is taken from the Quicktext add-on (using the inject-into-global-window-object concept):
 
 ```
 function onLoad(isAddonActivation) {
@@ -107,7 +107,7 @@ function onLoad(isAddonActivation) {
     // will be automatically removed on window unload.
     WL.injectCSS("chrome://quicktext/content/style.css");
 
-    // Call a function provided a JavaScript file loaded into the
+    // Call a function provided by a JavaScript file loaded into the
     // global window object.
     window.Quicktext.init();
 }
