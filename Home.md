@@ -11,3 +11,4 @@ To support developers, we created these wrapper APIs which do not require all of
 
 _Please note: Updating with these wrapper APIs should only be the first step, as they are [experimental APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html) which are only a temporary solution. We encourage and try to help add-on developers to continue the upgrade process to a pure MailExtension. After the initial conversion we will create little update tutorials, to get the legacy components out piece by piece._
 
+The tutorials describing further conversion steps are currently being worked on and will be released in the course of the next months. Subscribe to the [tutorials issue](https://github.com/thundernest/addon-developer-support/issues/37) to get notified on each release.
