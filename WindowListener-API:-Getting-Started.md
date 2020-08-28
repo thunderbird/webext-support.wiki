@@ -79,14 +79,15 @@ Register the `content`, `resource` and `locale` entries from your legacy `chrome
 
 ```
 messenger.WindowListener.registerChromeUrl([ 
-  ["content", "quicktext",           "chrome/content/"],
-  ["locale",  "quicktext", "en-US",  "chrome/locale/en-US/"],
-  ["locale",  "quicktext", "ca",     "chrome/locale/ca/"],
-  ["locale",  "quicktext", "de",     "chrome/locale/de/"],
-  ["locale",  "quicktext", "es-MX",  "chrome/locale/es-MX/"],
-  ["locale",  "quicktext", "es",     "chrome/locale/es/"],
-  ["locale",  "quicktext", "fr",     "chrome/locale/fr/"],
-  ["locale",  "quicktext", "hu-HU",  "chrome/locale/hu-HU/"]
+  ["content",  "quicktext",           "chrome/content/"],
+  ["resource", "quicktext",           "chrome/"],
+  ["locale",   "quicktext", "en-US",  "chrome/locale/en-US/"],
+  ["locale",   "quicktext", "ca",     "chrome/locale/ca/"],
+  ["locale",   "quicktext", "de",     "chrome/locale/de/"],
+  ["locale",   "quicktext", "es-MX",  "chrome/locale/es-MX/"],
+  ["locale",   "quicktext", "es",     "chrome/locale/es/"],
+  ["locale",   "quicktext", "fr",     "chrome/locale/fr/"],
+  ["locale",   "quicktext", "hu-HU",  "chrome/locale/hu-HU/"]
 );
 ```
 The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. 
