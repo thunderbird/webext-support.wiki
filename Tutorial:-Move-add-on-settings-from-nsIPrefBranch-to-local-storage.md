@@ -1,6 +1,6 @@
 This tutorial includes the following steps:
 * migrate your own add-on settings into the local storage of your WebExtension
-* update all functions accessing your stored settings to interact with the local storage of your WebExtension.
+* update all functions accessing your stored settings to interact with the local storage of your WebExtension
 
 This tutorial will not completely eliminate the usage of the `nsIPrefBranch` interface, as you could still be using some internal Thunderbird preferences. Please inform us about any internal preferences you need access to, so we can discuss making those available via MailExtension APIs. 
 
