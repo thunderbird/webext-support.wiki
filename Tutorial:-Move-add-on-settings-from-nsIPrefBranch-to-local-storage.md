@@ -152,7 +152,7 @@ Services.scriptloader.loadSubScript("chrome://path/to/addonCode.js", window, "UT
 // gAddon by itself, if not, do it here.
 Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", window.gAddon, "UTF-8");
 
-// Add the WL object.
+// Add the messenger object.
 window.gAddon.messenger = WL.messenger;
 
 await window.gAddon.preferences.init()
@@ -162,7 +162,7 @@ Now you can use `gAddon.preferences.getPref` and `gAddon.preferences.setPref` wh
 
 ## Using `preferences.js` in legacy code inside a JSM
 
-If your add-on is already utilizing a JSM to load all your add-on code, you do not have to load and init the preferences with each new window, but only once. The best place for that is during add-on startup. Users of the WindowLister API can use `messenger.WindowListener.registerStartupScript` to register a startup script to initialize the preference before anything else is being executed. Users of the BoostrapLoader API can do that inside their bootstrap.js. This following example is taken from the startup script of the Quicktext add-on:
+If your add-on is already utilizing a JSM to load all your add-on code, you do not have to load and init the preferences with each new window, but only once. The best place for that is during add-on startup. Users of the WindowLister API can use `messenger.WindowListener.registerStartupScript` to register a startup script to initialize the preference before anything else is being executed. Users of the BoostrapLoader API can do that inside their bootstrap.js. The following example is taken from the startup script of the Quicktext add-on:
 
 ```
 var { gQuicktext } = ChromeUtils.import("chrome://quicktext/content/modules/wzQuicktext.jsm");
