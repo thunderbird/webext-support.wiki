@@ -6,7 +6,7 @@ This tutorial will not completely eliminate the usage of the `nsIPrefBranch` int
 
 This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
 
-## manifest.json
+## Updating manifest.json
 
 Copy the LegacyPrefs API files ([`schema.json`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/schema.json) and [`implementation.js`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/implementation.js)) from the addon-developer-support repository into your add-on and define their locations by adding an entry to your `experiment_apis` section of your `manifest.json` file:
 
@@ -34,9 +34,9 @@ Also copy the [`preferences.js`](https://raw.githubusercontent.com/thundernest/a
   }
 ```
 
-The LegacyPrefs API allows you to migrate your settings and after some time you can remove it from your add-on again, together with the migration code. The preferences.js script is a convenient wrapper to access the WebExtension local storage. You can find further information in the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences), but its functionality will get introduced in this tutorial as well.
+The LegacyPrefs API allows you to migrate your settings and after some time you can remove it from your add-on again, together with the migration code. The `preferences.js` script is a convenient wrapper to access the WebExtension local storage. You can find further information in the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences), but its functionality will get introduced in this tutorial as well.
 
-## backgrouns.js
+## Updating backgrouns.js
 
 Interaction with the local storage is of asynchronous nature, so make sure your background script runs inside an asynchronous wrapper. You can use a self calling anonymous asynchronous function:
 
@@ -96,8 +96,21 @@ Add a default preferences object to your background script. This replaces any ot
 
 To simplify this step, do not change the name of your preferences. You may cut out the parent branch name, so `extensions.quicktext.counter` becomes just `counter`. 
 
-The call to `preferences.init()` (from the loaded `preferences.js` script) will initialize the preference system in your background page and sets the default values.
+The call to `await preferences.init(defaultPrefs)` (from the loaded `preferences.js` script) will initialize the preference system in your background page and sets the default values.
 
-After the preferences have been initialized, we migrate any existing legacy preference using the LegacyPrefs API. For simplicity, we use the defined default preferences object and check each of them for a user defined legacy value and update the new preference system using `preferences.setPref()`. To make sure the migration code runs only once, the user defined legacy value has to be cleared.
+After the preferences have been initialized, we migrate any existing legacy preference using the LegacyPrefs API. For simplicity, we use the defined default preferences object and check each of the defined keys for a user defined legacy value and update the new preference system using `preferences.setPref()`. To make sure the migration code runs only once, the user defined legacy value has to be cleared.
 
-In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a pref, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`).
+In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a pref, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`). 
+
+**Note:** _Even though the local storage is of asynchronous nature, these two functions do not need to be awaited for, they are synchronous. As many add-ons are still using the synchronous concept, it may be a bit of work to adapt the code to a state, where asynchronous calls can be paced whenever preferences need to be accessed. The provided `preferences.js` script therefore uses a buffer object to hold copies of the preferences, which can be accessed synchronously. If a preference is updated, all instances of this script will get notified and update their local buffer object asynchronously in the background. To avoid issues, you should access the preferences in your local storage only by the provided `preferences.js` script. At a later point, when the add-on has moved forward to be fully asynchronous, you max replace the provided `preferences.js` script by another one, which is accessing the local storage directly. _
+
+## Using the new preference system in WebExtension pages
+
+To access the preferences in other WebExtension areas (HTML pages) of your add-on, like `browser_action` popups, option pages or windows created with the windows API, you have to load the `preferences.js` script using a `script` tag inside the head tag of your HTML page:
+
+```
+<script src="scripts/preferences.js" type="application/javascript"></script>
+```
+
+You also have to initialize the preferences calling `await preferences.init()` in the `load` event of your window. The things you do on load need to be adjusted a bit: **You need to use an asynchronous load function!** This makes sure the preferences have been initialized before
+
