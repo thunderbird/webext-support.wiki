@@ -112,7 +112,7 @@ To access the preferences in other WebExtension areas (HTML pages) of your add-o
 <script src="scripts/preferences.js" type="application/javascript"></script>
 ```
 
-You also have to initialize the preferences calling `await preferences.init()` in the `load` event of your window. The things you do on load need to be adjusted a bit: **You need to use an asynchronous load function!** This makes sure the preferences have been initialized before they are used. A simple example could look like so:
+You also have to initialize the preferences by calling `await preferences.init()` in the `load` event of your window. The things you do on load need to be adjusted a bit: **You need to use an asynchronous load function!** This makes sure the preferences have been initialized before they are used. A simple example could look like so:
 
 ```
 window.addEventListener("load", onload);
