@@ -104,7 +104,7 @@ In your background script you can now access your preferences using `preferences
 
 **Note:** _Even though the local storage is of asynchronous nature, the `setPref` and `getPref` functions do not need to be awaited for, they are synchronous. As many add-ons are still using the synchronous concept, it may be a bit of work to adapt the code to a state, where asynchronous calls can be placed whenever preferences need to be accessed. The provided `preferences.js` script therefore uses a buffer object to hold copies of the preferences, which can be accessed synchronously. If a preference is updated, all instances of this script will get notified and update their local buffer object asynchronously in the background. To avoid issues, you should access the preferences in your local storage only by the provided `preferences.js` script. At a later point, when the add-on has moved forward to be fully asynchronous, you may replace the provided `preferences.js` script by another one, which is accessing the local storage directly._
 
-## Using the `reference.js` in WebExtension pages
+## Using the `preference.js` in WebExtension pages
 
 To access the preferences in other WebExtension areas (HTML pages) of your add-on, like `browser_action` popups, option pages or windows created with the windows API, you have to load the `preferences.js` script using a `script` tag inside the head tag of your HTML page:
 
@@ -129,9 +129,9 @@ Note that there is no default preference object passed to `preferences.init()`. 
 
 ## Using `preferences.js` in legacy code injected by the WindowListener API
 
-Accessing the new preferences from legacy code is not much different to accessing them from WebExtension pages. You need to include the `preferences.js` script using `Services.scriptloader.loadSubScript()`. One difference is, that `messenger.storage.*`, which the `preferences.js` script is using to access the local storage, is not directly available in legacy code. The WindowListener is providing that part of the `WL` object, which is available to file scope code of all registered injector scripts ([see here for details](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)).
+Accessing the new preferences from legacy code is not much different to accessing them from WebExtension pages. You need to include the `preferences.js` script using `Services.scriptloader.loadSubScript()`. One difference is, that `messenger.storage.*`, which the `preferences.js` script is using to access the local storage, is not directly available in legacy code. The WindowListener API is providing that part of its `WL` object, which is available to file scope code of all registered injector scripts ([see here for details](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)).
 
-This works inside an async `onLoad` function of any registered injector script:
+This works inside an asynchronous `onLoad` function of any registered injector script:
 
 ```
 let aObj = {};
@@ -141,19 +141,41 @@ await aObj.preferences.init();
 aObj.preferences.getPref(<prefName>);
 ```
 
-The `aObj` is just a placeholder/example here and you have to check your code, what is the best place to load the `preferences.js` script into. If your add-on is already loading all of its JavaScript into a dedicated object (which is generally a good idea), the content of an async `onLoad` function could look like so:
+The `aObj` is just a placeholder/example here and you have to check your code, what is the best place to load the `preferences.js` script into. If your add-on is already loading all of its JavaScript into a dedicated object (which is generally a good idea), the content of an asynchronous `onLoad` function could look like this:
 
 ```
-// The addonCode.js script creates an obj "gAddonCode" which holds all the
+// The addonCode.js script creates an object "gAddon" which holds all the
 // needed JavaScript and loads that into the global window object.
 Services.scriptloader.loadSubScript("chrome://path/to/addonCode.js", window, "UTF-8");
 
 // The addonCode.js script could already load the preferences.js script into
-// gAddonCode by itself, if not, do it here.
-Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", window.gAddonCode, "UTF-8");
+// gAddon by itself, if not, do it here.
+Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", window.gAddon, "UTF-8");
 
 // Add the WL object.
-window.gAddonCode.messenger = WL.messenger;
+window.gAddon.messenger = WL.messenger;
 
-await window.gAddonCode.preferences.init()
+await window.gAddon.preferences.init()
 ```
+
+Now you can use `gAddon.preferences.getPref` and `gAddon.preferences.setPref` wherever you need to access your preferences.
+
+## Using `preferences.js` in legacy code inside a JSM
+
+If your add-on is already utilizing a JSM to load all your add-on code, you do not have to load and init the preferences with each new window, but only once. The best place for that is during add-on startup. Users of the WindowLister API can use `messenger.WindowListener.registerStartupScript` to register a startup script to initialize the preference before anything else is being executed. Users of the BoostrapLoader API can do that inside their bootstrap.js. This following example is taken from the startup script of the Quicktext add-on:
+
+```
+var { gQuicktext } = ChromeUtils.import("chrome://quicktext/content/modules/wzQuicktext.jsm");
+
+async function startup() {
+	// inject WebExtension messenger object into JSM
+	gQuicktext.messenger = WL.messenger;
+
+	// Load preferences asynchronously from WebExtension storage into a local
+	// obj into the global JSM. We could do this in onLoad() for every window
+	// we are opening, or once for a global JSM.
+	await gQuicktext.preferences.init();
+}
+```
+
+Quicktext simply has to import its main JSM file into each window (which it is doing already) and can use `gQuicktext.preferences.setPref` and `gQuicktext.preferences.getPref` to access its preferences.
