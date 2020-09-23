@@ -100,11 +100,11 @@ The call to `await preferences.init(defaultPrefs)` (from the loaded `preferences
 
 After the preferences have been initialized, we migrate any existing legacy preference using the LegacyPrefs API. For simplicity, we use the defined default preferences object and check each of the defined keys for a user defined legacy value and update the new preference system using `preferences.setPref()`. To make sure the migration code runs only once, the user defined legacy value has to be cleared.
 
-In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a pref, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`). 
+In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a preference, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`). 
 
 **Note:** _Even though the local storage is of asynchronous nature, the `setPref` and `getPref` functions do not need to be awaited for, they are synchronous. As many add-ons are still using the synchronous concept, it may be a bit of work to adapt the code to a state, where asynchronous calls can be placed whenever preferences need to be accessed. The provided `preferences.js` script therefore uses a buffer object to hold copies of the preferences, which can be accessed synchronously. If a preference is updated, all instances of this script will get notified and update their local buffer object asynchronously in the background. To avoid issues, you should access the preferences in your local storage only by the provided `preferences.js` script. At a later point, when the add-on has moved forward to be fully asynchronous, you may replace the provided `preferences.js` script by another one, which is accessing the local storage directly._
 
-## Using the `preference.js` in WebExtension pages
+## Using `preference.js` in WebExtension pages
 
 To access the preferences in other WebExtension areas (HTML pages) of your add-on, like `browser_action` popups, option pages or windows created with the windows API, you have to load the `preferences.js` script using a `script` tag inside the head tag of your HTML page:
 
