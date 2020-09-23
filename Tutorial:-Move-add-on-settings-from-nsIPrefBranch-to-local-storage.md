@@ -104,7 +104,7 @@ In your background script you can now access your preferences using `preferences
 
 **Note:** _Even though the local storage is of asynchronous nature, the `setPref` and `getPref` functions do not need to be awaited for, they are synchronous. As many add-ons are still using the synchronous concept, it may be a bit of work to adapt the code to a state, where asynchronous calls can be placed whenever preferences need to be accessed. The provided `preferences.js` script therefore uses a buffer object to hold copies of the preferences, which can be accessed synchronously. If a preference is updated, all instances of this script will get notified and update their local buffer object asynchronously in the background. To avoid issues, you should access the preferences in your local storage only by the provided `preferences.js` script. At a later point, when the add-on has moved forward to be fully asynchronous, you may replace the provided `preferences.js` script by another one, which is accessing the local storage directly._
 
-## Using the new preference system in WebExtension pages
+## Using the `reference.js` in WebExtension pages
 
 To access the preferences in other WebExtension areas (HTML pages) of your add-on, like `browser_action` popups, option pages or windows created with the windows API, you have to load the `preferences.js` script using a `script` tag inside the head tag of your HTML page:
 
@@ -127,21 +127,21 @@ async function onload() {
 
 Note that there is no default preference object passed to `preferences.init()`. This will load the already defined default preferences, instead of replacing them.
 
-## Using the new preference system in legacy code injected by the WindowListener API
+## Using `preferences.js` in legacy code injected by the WindowListener API
 
-Accessing the new preferences from legacy code is not much different to accessing them from WebExtension pages. You need to include the preferences.js script using `Services.scriptloader.loadSubScript()`. One difference is, that `messenger.storage.*`, which the `preferences.js` script is using to access the local storage, is not directly available in legacy code. The WindowListener is providing that part of the `WL` object, which is available to file scope code of all registered injector scripts ([see here for details](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)).
+Accessing the new preferences from legacy code is not much different to accessing them from WebExtension pages. You need to include the `preferences.js` script using `Services.scriptloader.loadSubScript()`. One difference is, that `messenger.storage.*`, which the `preferences.js` script is using to access the local storage, is not directly available in legacy code. The WindowListener is providing that part of the `WL` object, which is available to file scope code of all registered injector scripts ([see here for details](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)).
 
-So this works inside an async `onLoad` function of any registered injector script:
+This works inside an async `onLoad` function of any registered injector script:
 
 ```
 let aObj = {};
-aObj.messenger = WL.messenger;
 Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", aObj , "UTF-8");
+aObj.messenger = WL.messenger;
 await aObj.preferences.init();
 aObj.preferences.getPref(<prefName>);
 ```
 
-The `aObj` is just a placeholder/example here and you have to check your code, what is the best place to load the `preferences.js` script into. If your add-on is already loading all of its JavaScript into a dedicated obj (which is generally a good idea), the content of an async `onLoad` function could look like so:
+The `aObj` is just a placeholder/example here and you have to check your code, what is the best place to load the `preferences.js` script into. If your add-on is already loading all of its JavaScript into a dedicated object (which is generally a good idea), the content of an async `onLoad` function could look like so:
 
 ```
 // The addonCode.js script creates an obj "gAddonCode" which holds all the
