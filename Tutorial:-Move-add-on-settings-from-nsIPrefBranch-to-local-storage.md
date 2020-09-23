@@ -1,0 +1,103 @@
+This tutorial includes the following steps:
+* migrate your own add-on settings into the local storage of your WebExtension
+* update all functions accessing your stored settings to interact with the local storage of your WebExtension.
+
+This tutorial will not completely eliminate the usage of the `nsIPrefBranch` interface, as you could still be using some internal Thunderbird preferences. Please inform us about any internal preferences you need access to, so we can discuss making those available via MailExtension APIs. 
+
+This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
+
+## manifest.json
+
+Copy the LegacyPrefs API files ([`schema.json`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/schema.json) and [`implementation.js`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/implementation.js)) from the addon-developer-support repository into your add-on and define their locations by adding an entry to your `experiment_apis` section of your `manifest.json` file:
+
+```
+  "experiment_apis": {
+    "LegacyPrefs": {
+      "schema": "api/LegacyPrefs/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["LegacyPrefs"]],
+        "script": "api/LegacyPrefs/implementation.js"
+      }
+    }
+  }
+```
+
+Also copy the [`preferences.js`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/scripts/preferences/preferences.js) script from the addon-developer-support repository into your extension and add it to the scripts imported into your background page:
+
+```
+"background": {
+    "scripts": [
+      "scripts/preferences.js",
+      "background.js"
+    ]
+  }
+```
+
+The LegacyPrefs API allows you to migrate your settings and after some time you can remove it from your add-on again, together with the migration code. The preferences.js script is a convenient wrapper to access the WebExtension local storage. You can find further information in the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences), but its functionality will get introduced in this tutorial as well.
+
+## backgrouns.js
+
+Interaction with the local storage is of asynchronous nature, so make sure your background script runs inside an asynchronous wrapper. You can use a self calling anonymous asynchronous function:
+
+```
+(async () => {
+
+ ...
+
+})()
+```
+
+or this old school variant:
+
+```
+async function main() {
+
+  ...
+
+}
+
+main()
+```
+Whenever this tutorial asks to add something to your background script, add it inside your asynchronous wrapper.
+
+Add a default preferences object to your background script. This replaces any other method you currently use to define default preferences. The following example includes additional code explained below and is taken from the Quicktext add-on:
+
+```
+  // Define default prefs.
+  let defaultPrefs = {
+      "counter": 0,
+      "settingsFolder": "",
+      "defaultImport": "",
+      "menuCollapse": true,
+      "toolbar": true,
+      "popup": false,
+      "keywordKey": "Tab",
+      "shortcutModifier": "alt",
+      "shortcutTypeAdv": false,
+      "collapseState": ""
+  };
+  await preferences.init(defaultPrefs);
+
+  // Legacy pref migration using the LegacyPrefs API.
+  const legacyPrefBranch = "extensions.quicktext.";
+  const prefNames = Object.keys(defaultPrefs);
+  for (let prefName of prefNames) {
+    let legacyValue = await messenger.LegacyPrefs.getUserPref(`${legacyPrefBranch}${prefName}`);
+    if (legacyValue !== null) {
+      console.log(`Migrating legacy preference <${legacyPrefBranch}${prefName}> = <${legacyValue}>.`);
+      preferences.setPref(prefName, legacyValue);
+
+      // Clear the legacy value.
+      messenger.LegacyPrefs.clearUserPref(`${legacyPrefBranch}${prefName}`);
+    }
+  }
+```
+
+To simplify this step, do not change the name of your preferences. You may cut out the parent branch name, so `extensions.quicktext.counter` becomes just `counter`. 
+
+The call to `preferences.init()` (from the loaded `preferences.js` script) will initialize the preference system in your background page and sets the default values.
+
+After the preferences have been initialized, we migrate any existing legacy preference using the LegacyPrefs API. For simplicity, we use the defined default preferences object and check each of them for a user defined legacy value and update the new preference system using `preferences.setPref()`. To make sure the migration code runs only once, the user defined legacy value has to be cleared.
+
+In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a pref, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`).
