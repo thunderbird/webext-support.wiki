@@ -126,3 +126,34 @@ async function onload() {
 ```
 
 Note that there is no default preference object passed to `preferences.init()`. This will load the already defined default preferences, instead of replacing them.
+
+## Using the new preference system in legacy code injected by the WindowListener API
+
+Accessing the new preferences from legacy code is not much different to accessing them from WebExtension pages. You need to include the preferences.js script using `Services.scriptloader.loadSubScript()`. One difference is, that `messenger.storage.*`, which the `preferences.js` script is using to access the local storage, is not directly available in legacy code. The WindowListener is providing that part of the `WL` object, which is available to file scope code of all registered injector scripts ([see here for details](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)).
+
+So this works inside an async `onLoad` function of any registered injector script:
+
+```
+let aObj = {};
+aObj.messenger = WL.messenger;
+Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", aObj , "UTF-8");
+await aObj.preferences.init();
+aObj.preferences.getPref(<prefName>);
+```
+
+The `aObj` is just a placeholder/example here and you have to check your code, what is the best place to load the `preferences.js` script into. If your add-on is already loading all of its JavaScript into a dedicated obj (which is generally a good idea), the content of an async `onLoad` function could look like so:
+
+```
+// The addonCode.js script creates an obj "gAddonCode" which holds all the
+// needed JavaScript and loads that into the global window object.
+Services.scriptloader.loadSubScript("chrome://path/to/addonCode.js", window, "UTF-8");
+
+// The addonCode.js script could already load the preferences.js script into
+// gAddonCode by itself, if not, do it here.
+Services.scriptloader.loadSubScript("chrome://path/to/preferences.js", window.gAddonCode, "UTF-8");
+
+// Add the WL object.
+window.gAddonCode.messenger = WL.messenger;
+
+await window.gAddonCode.preferences.init()
+```
