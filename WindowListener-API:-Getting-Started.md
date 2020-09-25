@@ -91,7 +91,7 @@ async function main() {
 main()
 ```
 
-In the asynchronous wrapper in your background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script. 
+In the asynchronous wrapper in your background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed. 
 
 ### WindowListener.registerDefaultPrefs()
 
@@ -104,27 +104,27 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. 
+Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()`. 
 
-If you used flags, for example for the operating system, you manually have to evaluate those flags now and register the correct entries. Use the runtim API to get information about the used OS:
+If you used flags, for example for the operating system, you manually have to evaluate those flags now and register the correct entries. Use the `runtime` API to get information about the used OS:
 
 ```
 let { os } = await messenger.runtime.getPlatformInfo();
 
 // Map the return values of getPlatformInfo() to the
 // used folder names.
-let resourcePath;
+let osResourcePath;
 switch (os) {
   case "mac":
-    resourcePath = "chrome/skin/mac/";
+    osResourcePath = "chrome/skin/mac/";
     break;
   case "linux":
   case "openbsd":
-    resourcePath = "chrome/skin/linux/";
+    osResourcePath = "chrome/skin/linux/";
     break;
   case "win": 
   default:
-    resourcePath = "chrome/skin/aero/";
+    osResourcePath = "chrome/skin/aero/";
     break;
 }
 ```
@@ -135,7 +135,7 @@ Otherwise, you can copy your entries 1-to-1 but have to turn them into an array 
 messenger.WindowListener.registerChromeUrl([ 
   ["content",  "quicktext",           "chrome/content/"],
   ["resource", "quicktext-shared",    "chrome/skin/shared/"],
-  ["resource", "quicktext",           resourcePath ],
+  ["resource", "quicktext",           osResourcePath ],
   ["locale",   "quicktext", "en-US",  "chrome/locale/en-US/"],
   ["locale",   "quicktext", "ca",     "chrome/locale/ca/"],
   ["locale",   "quicktext", "de",     "chrome/locale/de/"],
@@ -181,7 +181,7 @@ messenger.WindowListener.registerWindow(
     "chrome://messenger/content/messenger.xul", 
     "chrome://quicktext/content/scripts/messenger.js");
 ```
-**Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You need to check these things manually now in the injected JavaScript file using `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` and load your content accordingly._
+**Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You may either use the [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime#Functions) API here to determine these values and register the appropriate files, or you can register just one file and check `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` in the injected JavaScript file and load your content accordingly._
 
 ### WindowListener.registerShutdownScript()
 
