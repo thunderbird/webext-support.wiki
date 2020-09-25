@@ -69,7 +69,31 @@ Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.ma
 
 ## background.js
 
-In the background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script.
+In the background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script. 
+
+**Note:** Many of the WebExtension APIs are asynchronous which means they return a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) and not an actual value. The simplest way to deal with Promises and asynchronous function calls is to `await` them. For that to work, the code of your background script must be wrapped inside an asynchronous function:
+
+```
+(async () => {
+
+ ...
+
+})()
+```
+
+or this old school variant:
+
+```
+async function main() {
+
+  ...
+
+}
+
+main()
+```
+
+Whenever this sections asks to add something to your background script, add it inside your asynchronous wrapper.
 
 ### WindowListener.registerDefaultPrefs()
 
@@ -82,12 +106,24 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 ### WindowListener.registerChromeUrl()
 
-Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. You can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the Quicktext add-on:
+Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. 
+
+If you used flags, for example for the operating system, you manually have to evaluate those flags now and register the correct entries. Otherwise, you can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the Quicktext add-on:
 
 ```
+let { os } = await messenger.runtime.getPlatformInfo();
+// Map the return values of getPlatformInfo() to the
+// used folder names, if they differ.
+let os_folder_map = {
+ "win"     : "aero/",
+ "linux"   : "linux/",
+ "openbsd" : "linux/",
+ "mac"     : "mac/",
+}
 messenger.WindowListener.registerChromeUrl([ 
   ["content",  "quicktext",           "chrome/content/"],
-  ["resource", "quicktext",           "chrome/"],
+  ["resource", "quicktext-shared"     "chrome/skin/shared/"],
+  ["resource", "quicktext"            "chrome/skin/" + os_folder_map[os] ],
   ["locale",   "quicktext", "en-US",  "chrome/locale/en-US/"],
   ["locale",   "quicktext", "ca",     "chrome/locale/ca/"],
   ["locale",   "quicktext", "de",     "chrome/locale/de/"],
