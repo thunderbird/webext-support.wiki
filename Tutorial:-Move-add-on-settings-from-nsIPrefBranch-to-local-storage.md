@@ -36,7 +36,7 @@ Also copy the [`preferences.js`](https://raw.githubusercontent.com/thundernest/a
 
 The LegacyPrefs API allows you to migrate your settings and after some time you can remove it from your add-on again, together with the migration code. The `preferences.js` script is a convenient wrapper to access the WebExtension local storage. You can find further information in the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences), but its functionality will get introduced in this tutorial as well.
 
-## Updating backgrouns.js
+## Updating background.js
 
 Interaction with the local storage is of asynchronous nature, so make sure your background script runs inside an asynchronous wrapper. You can use a self calling anonymous asynchronous function:
 
