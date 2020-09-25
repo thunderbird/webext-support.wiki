@@ -179,7 +179,7 @@ messenger.WindowListener.registerWindow(
     "chrome://messenger/content/messenger.xul", 
     "chrome://quicktext/content/scripts/messenger.js");
 ```
-**Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You may either keep separated files per flags and use the [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime#Functions) API here to determine these values and register the appropriate file, or you use a single file check `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` inside the injected JavaScript file and load your content accordingly._
+**Note:** _The `chrome.manifest` file supported flags to load overlays and styles depending on OS, application ID and application version. You may either keep separated files per flags and use the [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime#Functions) API here to determine these values and register the appropriate file, or you use a single file and check `Services.appinfo.OS`, `Services.appinfo.ID` and `Services.appinfo.version` inside the injected JavaScript file and load your content accordingly._
 
 ### WindowListener.registerShutdownScript()
 
