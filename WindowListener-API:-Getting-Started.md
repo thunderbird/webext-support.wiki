@@ -133,7 +133,7 @@ Otherwise, you can copy your entries 1-to-1 but have to turn them into an array 
 messenger.WindowListener.registerChromeUrl([ 
   ["content",  "quicktext",           "chrome/content/"],
   ["resource", "quicktext-shared",    "chrome/skin/shared/"],
-  ["resource", "quicktext",           osResourcePath ],
+  ["resource", "quicktext",            osResourcePath ],
   ["locale",   "quicktext", "en-US",  "chrome/locale/en-US/"],
   ["locale",   "quicktext", "ca",     "chrome/locale/ca/"],
   ["locale",   "quicktext", "de",     "chrome/locale/de/"],
