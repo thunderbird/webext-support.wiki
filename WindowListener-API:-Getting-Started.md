@@ -69,8 +69,6 @@ Remove the `legacy` entry from your `manifest.json` file. Your legacy `chrome.ma
 
 ## background.js
 
-In the background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script. 
-
 **Note:** _Many of the WebExtension APIs are asynchronous which means they return a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) and not an actual value. The simplest way to deal with Promises and asynchronous function calls is to `await` them. For that to work, the code of your background script must be wrapped inside an asynchronous function:_
 
 ```
@@ -93,7 +91,7 @@ async function main() {
 main()
 ```
 
-_Whenever this sections asks to add something to your background script, add it inside your asynchronous wrapper._
+In the asynchronous wrapper in your background script we will need to call a few methods from the WindowListener API. The order in which they are introduced in this section must also be the order in which they have to be executed by your background script. 
 
 ### WindowListener.registerDefaultPrefs()
 
