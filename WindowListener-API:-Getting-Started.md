@@ -106,22 +106,36 @@ messenger.WindowListener.registerDefaultPrefs("defaults/preferences/preferences.
 
 Register the `content`, `resource` and `locale` entries from your legacy `chrome.manifest` via a call to `registerChromeUrl()` in your background script. 
 
-If you used flags, for example for the operating system, you manually have to evaluate those flags now and register the correct entries. Otherwise, you can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the Quicktext add-on:
+If you used flags, for example for the operating system, you manually have to evaluate those flags now and register the correct entries. Use the runtim API to get information about the used OS:
 
 ```
 let { os } = await messenger.runtime.getPlatformInfo();
+
 // Map the return values of getPlatformInfo() to the
-// used folder names, if they differ.
-let os_folder_map = {
- "win"     : "aero/",
- "linux"   : "linux/",
- "openbsd" : "linux/",
- "mac"     : "mac/",
+// used folder names.
+let resourcePath;
+switch (os) {
+  case "mac":
+    resourcePath = "chrome/skin/mac/";
+    break;
+  case "linux":
+  case "openbsd":
+    resourcePath = "chrome/skin/linux/";
+    break;
+  case "win": 
+  default:
+    resourcePath = "chrome/skin/aero/";
+    break;
 }
+```
+
+Otherwise, you can copy your entries 1-to-1 but have to turn them into an array of arrays as shown in the example taken from the Quicktext add-on:
+
+```
 messenger.WindowListener.registerChromeUrl([ 
   ["content",  "quicktext",           "chrome/content/"],
-  ["resource", "quicktext-shared"     "chrome/skin/shared/"],
-  ["resource", "quicktext"            "chrome/skin/" + os_folder_map[os] ],
+  ["resource", "quicktext-shared",    "chrome/skin/shared/"],
+  ["resource", "quicktext",           resourcePath ],
   ["locale",   "quicktext", "en-US",  "chrome/locale/en-US/"],
   ["locale",   "quicktext", "ca",     "chrome/locale/ca/"],
   ["locale",   "quicktext", "de",     "chrome/locale/de/"],
