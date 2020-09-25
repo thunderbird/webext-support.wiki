@@ -33,8 +33,6 @@ resource  quicktext         classic/1.0  chrome/skin/mac/     os=Darwin
 It also replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/` and also 
 `chrome://quicktext-shared/skin/` by `resource://quicktext-shared/`. 
 
-**Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
-
 Make sure your add-on is still working in Thunderbird 68 after this first step has been completed. Check all usages of icons and if all XUL documents work as expected.
 
 ## manifest.json
