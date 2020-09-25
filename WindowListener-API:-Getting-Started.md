@@ -30,7 +30,8 @@ resource  quicktext         classic/1.0  chrome/skin/linux/   os=Linux
 resource  quicktext         classic/1.0  chrome/skin/mac/     os=Darwin 
 ```
 
-It also replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/` and `chrome://quicktext-shared/skin/` by `resource://quicktext-shared/`. 
+It also replaced the former usage of `chrome://quicktext/skin/` by `resource://quicktext/` and also 
+`chrome://quicktext-shared/skin/` by `resource://quicktext-shared/`. 
 
 **Note:** _We are currently evaluating, how to handle multiple defined skin folders, e.g. entries in chrome.manifest which are not only defining the standard skin package `classic/1.0`._
 
