@@ -2,7 +2,7 @@ This tutorial includes the following steps:
 * migrate your own add-on settings into the local storage of your WebExtension
 * update all functions accessing your stored settings to interact with the local storage of your WebExtension
 
-This tutorial will not completely eliminate the usage of the `nsIPrefBranch` interface, as you could still be using some internal Thunderbird preferences. Please inform us about any internal preferences you need access to, so we can discuss making those available via MailExtension APIs. 
+This tutorial will not completely eliminate the usage of the `nsIPrefBranch` interface, as you could still be using some internal Thunderbird preferences. Please inform us about any internal preferences you need access to, so we can discuss making those available via MailExtension APIs.
 
 This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
 
@@ -94,13 +94,13 @@ Add a default preferences object to your background script. This replaces any ot
   }
 ```
 
-To simplify this step, do not change the name of your preferences. You may cut out the parent branch name, so `extensions.quicktext.counter` becomes just `counter`. 
+To simplify this step, do not change the name of your preferences. You may cut out the parent branch name, so `extensions.quicktext.counter` becomes just `counter`.
 
 The call to `await preferences.init(defaultPrefs)` (from the loaded `preferences.js` script) will initialize the preference system in your background page and sets the default values.
 
 After the preferences have been initialized, we migrate any existing legacy preference using the LegacyPrefs API. For simplicity, we use the defined default preferences object and check each of the defined keys for a user defined legacy value and update the new preference system using `preferences.setPref()`. To make sure the migration code runs only once, the user defined legacy value has to be cleared.
 
-In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a preference, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`). 
+In your background script you can now access your preferences using `preferences.setPref(<name>,<value>)` and `preferences.getPref(<name>, <fallback>)`. If you try to get a preference, which does not exist and does not have a default value, the provided fallback value will be returned (or `null`).
 
 **Note:** _Even though the local storage is of asynchronous nature, the `setPref` and `getPref` functions do not need to be awaited for, they are synchronous. As many add-ons are still using the synchronous concept, it may be a bit of work to adapt the code to a state, where asynchronous calls can be placed whenever preferences need to be accessed. The provided `preferences.js` script therefore uses a buffer object to hold copies of the preferences, which can be accessed synchronously. If a preference is updated, all instances of this script will get notified and update their local buffer object asynchronously in the background. To avoid issues, you should access the preferences in your local storage only by the provided `preferences.js` script. At a later point, when the add-on has moved forward to be fully asynchronous, you may replace the provided `preferences.js` script by another one, which is accessing the local storage directly._
 
@@ -168,14 +168,67 @@ If your add-on is already utilizing a JSM to load all your add-on code, you do n
 var { gQuicktext } = ChromeUtils.import("chrome://quicktext/content/modules/wzQuicktext.jsm");
 
 async function startup() {
-	// inject WebExtension messenger object into JSM
-	gQuicktext.messenger = WL.messenger;
+    // inject WebExtension messenger object into JSM
+    gQuicktext.messenger = WL.messenger;
 
-	// Load preferences asynchronously from WebExtension storage into a local
-	// obj into the global JSM. We could do this in onLoad() for every window
-	// we are opening, or once for a global JSM.
-	await gQuicktext.preferences.init();
+    // Load preferences asynchronously from WebExtension storage into a local
+    // obj into the global JSM. We could do this in onLoad() for every window
+    // we are opening, or once for a global JSM.
+    await gQuicktext.preferences.init();
 }
 ```
 
 Quicktext simply has to import its main JSM file into each window (which it is doing already) and can use `gQuicktext.preferences.setPref` and `gQuicktext.preferences.getPref` to access its preferences.
+
+## Importing and exporting preferences
+
+You could add methods to import and export your add-on preferences to the add-on options page, or any other WebExtenion page of your add-on. All you need is an `<input type="button">` element to trigger the export and an `<input type="file">` element to trigger the import.
+
+```
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+    </head>
+    <body>
+        <input id="exportButton" type="button" value="Export"></button>
+        <input id="importFile" type="file" accept="application/json" ></td>
+        <script src="options.js"></script>
+    </body>
+</html>
+```
+In the associated options.js, you can react to user events:
+
+```
+async function exportStorage(){
+  let storage = await messenger.storage.local.get();
+  let blob = new Blob([JSON.stringify(storage)], {type : 'application/json'});
+ 
+  return browser.downloads.download({
+    url: window.URL.createObjectURL(blob),
+    saveAs: true,
+    filename: 'preferences.json'
+  });
+}
+
+async function importStorage() {
+  const reader = new FileReader();
+
+  reader.onload = async (e) => {
+    let storage;
+    try {
+      storage = JSON.parse(e.target.result);
+    } catch(e){
+      console.log("Import failed");
+      return false;
+    }
+    // Do something with the loaded storage.
+        await messenger.storage.local.set(storage);   
+  };
+
+  reader.readAsText(this.files[0]);
+}
+
+document.getElementById('exportButton').addEventListener('click', exportStorage);
+document.getElementById("importFile").addEventListener("change", importStorage);
+```
