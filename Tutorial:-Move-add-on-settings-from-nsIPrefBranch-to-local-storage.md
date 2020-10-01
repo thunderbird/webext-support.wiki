@@ -4,7 +4,7 @@ This tutorial includes the following steps:
 
 This tutorial will not completely eliminate the usage of the `nsIPrefBranch` interface, as you could still be using some internal Thunderbird preferences. Please inform us about any internal preferences you need access to, so we can discuss making those available via MailExtension APIs.
 
-This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
+This tutorial also shows how to load and save preferences in option pages, similar to the methods provided by the formerly used `preferencesBindings.js` script. Additionally it is shown, how to allow your users to import/export their add-on preferences from/to a local file.
 
 This tutorial does not cover the migration from a XUL/XHTML options page to a WebExtension HTML options page. This will be done in a later tutorial.
 
@@ -181,6 +181,15 @@ async function startup() {
 ```
 
 Quicktext simply has to import its main JSM file into each window (which it is doing already) and can use `gQuicktext.preferences.setPref` and `gQuicktext.preferences.getPref` to access its preferences.
+
+## Load and save preferences in option pages
+
+The `preferences.js` script provides similar features as the formerly used `preferencesBindings.js` script. If your options page contains XUL elements with `preference` attributes, you can call `preferences.loadPreferences(window)` to load the appropriate preference values into these elements. Please account for the following differences:
+* No need to register preference types using `Preference.addAll` or similar methods. The preference type is taken from the default value definition.
+* Elements will instantly update the linked preferences, after its value has been changed by the user. Add the `instantApply` attribute to the element and set it to `false` to prevent that.
+* If a preference is modified elsewhere, the value of all linked elements will be automatically updated to the new value.
+
+If the instant update of preference values has been disabled, call `preferences.savePreferences()` to update all preferences with the current value of their linked elements.
 
 ## Importing and exporting preferences
 
