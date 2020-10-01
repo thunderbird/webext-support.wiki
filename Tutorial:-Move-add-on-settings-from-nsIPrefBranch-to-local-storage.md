@@ -6,6 +6,8 @@ This tutorial will not completely eliminate the usage of the `nsIPrefBranch` int
 
 This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
 
+This tutorial does not cover the migration from XUL/XHTML to HTML. This will be done in a later tutorial.
+
 ## Updating manifest.json
 
 Copy the LegacyPrefs API files ([`schema.json`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/schema.json) and [`implementation.js`](https://raw.githubusercontent.com/thundernest/addon-developer-support/master/auxiliary-apis/LegacyPrefs/implementation.js)) from the addon-developer-support repository into your add-on and define their locations by adding an entry to your `experiment_apis` section of your `manifest.json` file:
