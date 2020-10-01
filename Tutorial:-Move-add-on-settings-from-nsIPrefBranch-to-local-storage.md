@@ -6,7 +6,7 @@ This tutorial will not completely eliminate the usage of the `nsIPrefBranch` int
 
 This tutorial also shows how to load and save preferences in option pages, similar to the methods provided by the formerly used `preferencesBindings.js` script. Additionally it is shown, how to allow your users to import/export their add-on preferences from/to a local file.
 
-This tutorial does not cover the migration from a XUL/XHTML options page to a WebExtension HTML options page. This will be done in a later tutorial.
+**Note:** _This tutorial does not cover the migration from a XUL/XHTML options page to a WebExtension HTML options page. This will be done in a later tutorial._
 
 ## Updating manifest.json
 
