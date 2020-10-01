@@ -197,7 +197,7 @@ You could add methods to import and export your add-on preferences to the add-on
     </body>
 </html>
 ```
-In the associated options.js, you can react to user events:
+In the associated `options.js`, you can react to user events:
 
 ```
 async function exportStorage(){
