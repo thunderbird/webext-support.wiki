@@ -6,7 +6,7 @@ This tutorial will not completely eliminate the usage of the `nsIPrefBranch` int
 
 This tutorial also shows how to add an import/export function to your add-on, to allow your users to import/export their add-on preferences.
 
-This tutorial does not cover the migration from XUL/XHTML to HTML. This will be done in a later tutorial.
+This tutorial does not cover the migration from a XUL/XHTML options page to a WebExtension HTML options page. This will be done in a later tutorial.
 
 ## Updating manifest.json
 
