@@ -13,3 +13,7 @@
 * [Getting Started](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Getting-Started)
 * [About bootstrap.js](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js)
 * [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Finalizing)
+
+**Additional tutorials**
+
+* [Move add-on settings from nsIPrefBranch to local storage](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Move-add-on-settings-from-nsIPrefBranch-to-local-storage)
