@@ -186,7 +186,7 @@ Quicktext simply has to import its main JSM file into each window (which it is d
 
 The `preference.js` script provides similar features as the formerly used `preferencesBindings.js` script. If your options page contains XUL elements with `preference` attributes, you can call `preferences.loadPreferences(window)` to load the appropriate preference values into these elements. Please account for the following differences:
 * No need to register preference types using `Preference.addAll` or similar methods. The preference type is taken from the default value definition.
-* Elements will instantly update the linked preferences, after its value has been changed by the user. Add the `instantApply` attribute to the element and set it to `false` to prevent that.
+* Elements will instantly update their linked preferences, after its value has been changed by the user. Add the `instantApply` attribute to the element and set it to `false` to prevent that.
 * If a preference is modified elsewhere, the value of all linked elements will be automatically updated to the new value.
 
 If the instant update of preference values has been disabled, call `preferences.savePreferences()` to update all preferences with the current value of their linked elements.
