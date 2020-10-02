@@ -46,6 +46,4 @@ function i18n(entity) {
 }
 ```
 
-To differentiate standard HTML entities from locale entities (as we only want to replace those), an underscore was added to their names. The entire XUL snippet is applied to a call to `replaceAll`, which
-
-Convert legacy locale files to the new WebExtension i18n JSON format
+To differentiate between standard HTML entities and locale entities (as we only want to replace the later ones), an underscore was added to their names. The entire XUL snippet is applied to a `replaceAll`, which will replace the locale entities by their i18n values.
