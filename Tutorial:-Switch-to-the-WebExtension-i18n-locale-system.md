@@ -1,6 +1,9 @@
 This tutorial includes the following steps:
 * convert your `DTD` and `properties` locale files to the new WebExtension i18n JSON format
-* update add-on to only use new WebExtension i18n locale files
+* remove usage of `DTD` files
+* remove usage of `nsIStringBundle` and `properties` files
+
+This tutorial also shows, how to use i18n locale strings in WebExtension windows, like option pages, browser action pages or any other page created using the `windows` API.
 
 ## Convert legacy locale files to the new WebExtension i18n JSON format
 
@@ -34,16 +37,50 @@ The DTD file parameter can be removed, and the XUL snippet can be updated direct
 ```
 WL.injectElements(`
 <menuitem id="context-quicktextIcon"
-    label="&_qf.foldercontextmenu.quicktext.customizeIcon;"
+    label="__MSG_qf.foldercontextmenu.quicktext.customizeIcon__"
     tag="qfIconAdd"
     class="menuitem-iconic"
     insertafter="folderPaneContext-properties"
-    oncommand="Quicktext.onSelectIcon();"/>`.replaceAll(/&_(.*?);/g, i18n));
+    oncommand="Quicktext.onSelectIcon();"/>`);
+```
 
-function i18n(entity) {
-    let msg = entity.slice(2,-1);
-    return WL.extension.localeData(msg)
+To unify the i18n locale string handling, replace your legacy locale entities by standard i18n locale strings, which look like `__MSG_<message-name>__` as done in the example shown above. The `WL.injectElements` method will replace such i18n locale strings by their i18n values.
+
+**Note:** _The automatic localization feature was only added to the [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) in version 1.23_
+
+## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript.
+
+JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage()` to lookup i18n messages.
+
+* access `extension` object using the [WindowListener API](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)
+* access `extension` object using the [BootstrapLoader API](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js#global-variables-and-objects)
+* access `extension` object in any WebExtension Experiment:
+```
+var myapi = class extends ExtensionCommon.ExtensionAPI {
+  getAPI(context) {
+    let extension = context.extension;
+    ... 
+  }
 }
 ```
 
-To differentiate between standard HTML entities and locale entities (as we only want to replace the later ones), an underscore was added to their names. The entire XUL snippet is applied to a `replaceAll`, which will replace the locale entities by their i18n values.
+## Replace usage of DTD files on additionally opened legacy windows.
+
+As shown in a previous section, locale strings in windows which are monitored and directly manipulated by the WindowListener API are updated automatically by the `WL.injectElements` method, before the XUL is actually injected. This does not work for windows, which are opened via `window.openDialog()` and friends. 
+
+As illustrated in the last section, JavaScript code opening such a window has access to the `extension` object, either because it is directly executed from within a WebExtension Experiment, or it is somehow kicked off by the WindowListener or BootstrapLoader API. In order to replace i18n locale strings in the opened window, the `extension` object has to be passed into window as a parameter:
+
+```
+let win = window.openDialog(url, name, features, arg0, arg1, ...) 
+```
+
+These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0` in the above example, i18n locale strings can be localized via:
+
+```
+window.arguments[0].localeData.localizeMessage()
+```
+
+
+
+
+
