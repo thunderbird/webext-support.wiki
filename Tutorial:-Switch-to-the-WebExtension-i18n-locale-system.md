@@ -50,11 +50,16 @@ To unify the i18n locale string handling, replace your legacy locale entities by
 
 ## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript.
 
-JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage()` to lookup i18n messages.
+JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage` to lookup i18n locale strings:
 
-* access `extension` object using the [WindowListener API](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)
-* access `extension` object using the [BootstrapLoader API](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js#global-variables-and-objects)
-* access `extension` object in any WebExtension Experiment:
+```
+let localized = extension.localeData.localizeMessage("some_locale_identifier");
+```
+
+How to access the `extension` object in:
+* the [WindowListener API](https://github.com/thundernest/addon-developer-support/wiki/WindowListener-API:-JavaScript-Injection#the-add-on-scope)
+* the [BootstrapLoader API](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js#global-variables-and-objects)
+* any WebExtension Experiment:
 ```
 var myapi = class extends ExtensionCommon.ExtensionAPI {
   getAPI(context) {
