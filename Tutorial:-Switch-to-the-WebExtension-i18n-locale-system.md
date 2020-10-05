@@ -3,7 +3,7 @@ This tutorial includes the following steps:
 * remove usage of `DTD` files
 * remove usage of `nsIStringBundle` and `properties` files
 
-This tutorial also shows, how to use i18n locale strings in WebExtension windows, like option pages, browser action pages or any other page created using the `windows` API.
+This tutorial also shows, how to use i18n locale strings in WebExtension HTML windows, like option pages, browser action pages or any other page created using the `windows` API.
 
 ## Convert legacy locale files to the new WebExtension i18n JSON format
 
@@ -79,7 +79,7 @@ As illustrated in the last section, JavaScript code opening such a window has ac
 let win = window.openDialog(url, name, features, arg0, arg1, ...) 
 ```
 
-These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0` in the above example, i18n locale strings can be localized via:
+These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0`, i18n locale strings can be localized by:
 
 ```
 let localiced = window.arguments[0].localeData.localizeMessage("some_locale_identifier");
@@ -96,3 +96,15 @@ document.addEventListener('DOMContentLoaded', () => {
 ```
 
 Note the optional parameter to `i18n.updateDocument´, defining the function which should be used to localize any found i18n locale string. More details and usage instructions for the `i18n.js?  script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+
+## Automatically localize standard WebExtension HTML windows
+
+To replace any i18n locale string in standard HTML WebExtension windows, like option pages, browser action pages or any other page created using the `windows` API, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in an `DOMContentLoaded`event listener:
+
+```
+document.addEventListener('DOMContentLoaded', () => {
+  i18n.updateDocument();
+}, { once: true });
+```
+
+More details and usage instructions for the `i18n.js?  script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
