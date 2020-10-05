@@ -3,7 +3,7 @@ This tutorial includes the following steps:
 * remove usage of `DTD` files
 * remove usage of `nsIStringBundle` and `properties` files
 
-This tutorial also shows, how to use i18n locale strings in WebExtension HTML windows, like option pages, browser action pages or any other page created using the `windows` API.
+This tutorial also shows, how to automatically localize i18n locale strings in WebExtension HTML windows, like option pages, browser action pages or any other page created using the `windows` API.
 
 ## Convert legacy locale files to the new WebExtension i18n JSON format
 
