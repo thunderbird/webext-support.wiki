@@ -48,7 +48,7 @@ To unify the i18n locale string handling, replace your legacy locale entities by
 
 **Note:** _The automatic localization feature was only added to the [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) in version 1.23_
 
-## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript.
+## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript
 
 JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage` to lookup i18n locale strings:
 
@@ -69,11 +69,11 @@ var myapi = class extends ExtensionCommon.ExtensionAPI {
 }
 ```
 
-## Replace usage of `DTD` files in additionally opened legacy windows.
+## Replace usage of `DTD` files in additionally opened legacy windows
 
 As shown in a previous section, locale strings in windows which are monitored and directly manipulated by the WindowListener API are updated automatically by the `WL.injectElements` method, before the XUL is actually injected. This does not work for windows, which are opened via `window.openDialog` and friends. 
 
-As illustrated in the last section, JavaScript code opening such a window has access to the `extension` object, either because it is directly executed from within a WebExtension Experiment, or it is somehow kicked off by the WindowListener or BootstrapLoader API. In order to replace i18n locale strings in the opened window, the `extension` object has to be passed into window as a parameter:
+As illustrated in the last section, JavaScript code opening such a window has access to the `extension` object, either because it is directly executed from within a WebExtension Experiment, or it is somehow kicked off by the WindowListener or BootstrapLoader API. In order to replace i18n locale strings in the opened window, the `extension` object has to be passed into the window as a parameter:
 
 ```
 let win = window.openDialog(url, name, features, arg0, arg1, ...) 
