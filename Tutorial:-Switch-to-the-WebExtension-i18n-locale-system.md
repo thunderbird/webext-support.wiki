@@ -82,7 +82,7 @@ let win = window.openDialog(url, name, features, arg0, arg1, ...)
 These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0`, i18n locale strings can be localized by:
 
 ```
-let localiced = window.arguments[0].localeData.localizeMessage("some_locale_identifier");
+let localized = window.arguments[0].localeData.localizeMessage("some_locale_identifier");
 ```
 
 To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in n `DOMContentLoaded` event listener:
