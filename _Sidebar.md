@@ -17,3 +17,4 @@
 **Additional tutorials**
 
 * [Move add-on settings from nsIPrefBranch to local storage](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Move-add-on-settings-from-nsIPrefBranch-to-local-storage)
+* [Switch to the WebExtension i18n locale system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Switch-to-the-WebExtension-i18n-locale-system)
