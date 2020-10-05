@@ -85,7 +85,7 @@ These arguments can be assessed in the newly opened window via the `window.argum
 let localiced = window.arguments[0].localeData.localizeMessage("some_locale_identifier");
 ```
 
-To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in an `DOMContentLoaded`event listener:
+To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in n `DOMContentLoaded` event listener:
 
 ```
 document.addEventListener('DOMContentLoaded', () => {
@@ -95,11 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
 }, { once: true });
 ```
 
-Note the optional parameter to `i18n.updateDocument´, defining the function which should be used to localize any found i18n locale string. More details and usage instructions for the `i18n.js?  script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+Note the optional parameter to `i18n.updateDocument´, defining the function which should be used to localize any found i18n locale string. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
 
 ## Automatically localize standard WebExtension HTML windows
 
-To replace any i18n locale string in standard HTML WebExtension windows, like option pages, browser action pages or any other page created using the `windows` API, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in an `DOMContentLoaded`event listener:
+To replace any i18n locale string in standard HTML WebExtension windows, like option pages, browser action pages or any other page created using the `windows` API, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in a `DOMContentLoaded` event listener:
 
 ```
 document.addEventListener('DOMContentLoaded', () => {
@@ -107,4 +107,4 @@ document.addEventListener('DOMContentLoaded', () => {
 }, { once: true });
 ```
 
-More details and usage instructions for the `i18n.js?  script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
