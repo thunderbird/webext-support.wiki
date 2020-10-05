@@ -53,7 +53,7 @@ To unify the i18n locale string handling, replace your legacy locale entities by
 JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage` to lookup i18n locale strings:
 
 ```
-let localized = extension.localeData.localizeMessage("some_locale_identifier");
+let localized = extension.localeData.localizeMessage("a_locale_identifier");
 ```
 
 How to access the `extension` object in:
@@ -79,13 +79,13 @@ As illustrated in the last section, JavaScript code opening such a window has ac
 let win = window.openDialog(url, name, features, arg0, arg1, ...) 
 ```
 
-These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0`, i18n locale strings can be localized by:
+These arguments can be assessed in the newly opened window via the `window.arguments` array. Assuming the `extension` object was passed in as `arg0`, localized strings can be accessed by:
 
 ```
-let localized = window.arguments[0].localeData.localizeMessage("some_locale_identifier");
+let localized = window.arguments[0].localeData.localizeMessage("a_locale_identifier");
 ```
 
-To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in an `DOMContentLoaded` event listener:
+To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in a `DOMContentLoaded` event listener:
 
 ```
 document.addEventListener('DOMContentLoaded', () => {
