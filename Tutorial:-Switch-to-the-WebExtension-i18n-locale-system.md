@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
 }, { once: true });
 ```
 
-Note the optional parameter to `i18n.updateDocument´, defining the function which should be used to localize any found i18n locale string. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+Note the optional parameter to `i18n.updateDocument`, defining the function which should be used to localize any found i18n locale string. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
 
 ## Automatically localize standard WebExtension HTML windows
 
