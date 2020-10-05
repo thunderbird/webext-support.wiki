@@ -46,7 +46,7 @@ WL.injectElements(`
 
 To unify the i18n locale string handling, replace your legacy locale entities by standard i18n locale strings, which look like `__MSG_<message-name>__` as done in the example shown above. The `WL.injectElements` method will replace such i18n locale strings by their i18n values.
 
-**Note:** _The automatic localization feature was only added to the [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) in version 1.23_
+**Note:** _The automatic localization feature was only added to the [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) in version 1.23._
 
 ## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript
 
