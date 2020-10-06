@@ -7,7 +7,7 @@ This tutorial also shows, how to automatically localize i18n locale strings in W
 
 ## Convert legacy locale files to the new WebExtension i18n JSON format
 
-We have created a tool for the actual file conversion. You can download it from the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/tools/locale-converter), where you will also find detailed usage instructions, including how to set up a Python environment.
+We have created a Python tool for the actual file conversion. You can download it from the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/tools/locale-converter), where you will also find detailed usage instructions, including how to set up a Python environment.
 
 If it does not exist already, create a `_locales` folder in the root of your add-on source (where the `manifest.json` file is stored). Start the conversion by executing the following command:
 
