@@ -1,5 +1,5 @@
 This tutorial includes the following steps:
-* convert your `DTD` and `properties` locale files to the new WebExtension i18n JSON format
+* convert your `DTD` and `properties` locale files to the new WebExtension i18n JSON format using a converter tool
 * remove usage of `DTD` files
 * remove usage of `nsIStringBundle` and `properties` files
 
