@@ -14,7 +14,7 @@
 * [About bootstrap.js](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-About-bootstrap.js)
 * [Finalizing](https://github.com/thundernest/addon-developer-support/wiki/BootstrapLoader-API:-Finalizing)
 
-**[Additional tutorials](https://github.com/thundernest/addon-developer-support/issues/37)**
+**[Further Add-On Update Tutorials](https://github.com/thundernest/addon-developer-support/issues/37)**
 
 * [Move add-on settings from nsIPrefBranch to local storage](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Move-add-on-settings-from-nsIPrefBranch-to-local-storage)
 * [Switch to the WebExtension i18n locale system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Switch-to-the-WebExtension-i18n-locale-system)
