@@ -1,4 +1,7 @@
-Updating add-ons using the wrapper APIs provided by this repository should only be the first step, as these APIs are so-called Experiments which are only a temporary solution. We encourage add-on developers to continue the upgrade process to a pure MailExtension, following the tutorials listed below:
+Updating add-ons using the wrapper APIs provided by this repository should only be the first step, as these APIs are so-called Experiments which are only a temporary solution. We encourage add-on developers to continue the upgrade process to pure MailExtensions, following the tutorials listed below:
+
+Each of these tutorials is designed so it can be completed in a short amount of time. Please contact us via our [support channels](https://developer.thunderbird.net/add-ons/community), if anything is unclear or you need further assistance:
+
 
 ### [Move add-on settings from nsIPrefBranch to local storage](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Move-add-on-settings-from-nsIPrefBranch-to-local-storage)
 This tutorial includes the following steps:
