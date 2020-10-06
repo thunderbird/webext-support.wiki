@@ -7,7 +7,7 @@ This tutorial also shows, how to automatically localize i18n locale strings in W
 
 ## Convert legacy locale files to the new WebExtension i18n JSON format
 
-We have created a tool for the actual file conversion. You can download it from the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/tools/locale-converter), where you will also find detailed usage instructions.
+We have created a tool for the actual file conversion. You can download it from the [addon-developer-support repository](https://github.com/thundernest/addon-developer-support/tree/master/tools/locale-converter), where you will also find detailed usage instructions, including how to set up a Python environment.
 
 If it does not exist already, create a `_locales` folder in the root of your add-on source (where the `manifest.json` file is stored). Start the conversion by executing the following command:
 
@@ -16,6 +16,8 @@ py locale-converter.py <path/to/legacy-locale-folder> <path/to/_locales-folder>
 ```
 
 This will merge any string defined in your legacy `DTD` and `properties` locale files into the i18n locale files stored in your `_locales` folder (or creates new ones, if they do not exist yet).
+
+**Note:** _If you are not able to set up a Python environment on your system, [send me](mailto:john@thunderbird.net) a link to your add-on and I will convert the files for you._
 
 ## Replace usage of `DTD` files in XUL snippets injected by the WindowListener API
 
