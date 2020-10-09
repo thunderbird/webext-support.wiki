@@ -152,7 +152,7 @@ If your options page was defined in the removed `legacy` entry in your `manifest
 ```
   messenger.WindowListener.registerOptionsPage("chrome://quicktext/content/options.xul")
 ```
-This re-adds an entry for your add-on to the add-on options menu. The icon defined in your `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your `manifest.json` file, add an icon entry like the following one:
+This re-adds an entry for your add-on to the add-on options menu. The icon defined in your `manifest.json` file will be used for the iconic menuitem. If you have not already defined icons in your `manifest.json` file, add a mandatory icon entry like the following one:
 
 ```
 "icons": {
