@@ -87,7 +87,13 @@ These arguments can be assessed in the newly opened window via the `window.argum
 let localized = window.arguments[0].localeData.localizeMessage("a_locale_identifier");
 ```
 
-To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument` in a `DOMContentLoaded` event listener:
+To automatically replace all i18n locale strings in the newly opened window, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n):
+
+```
+Services.scriptloader.loadSubScript("chrome://path/to/i18n.js", this, "UTF-8");
+```
+
+and execute `i18n.updateDocument` in a `DOMContentLoaded` event listener:
 
 ```
 document.addEventListener('DOMContentLoaded', () => {
