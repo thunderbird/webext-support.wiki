@@ -141,7 +141,7 @@ messenger.WindowListener.registerChromeUrl([
   ["locale",   "quicktext", "es",     "chrome/locale/es/"],
   ["locale",   "quicktext", "fr",     "chrome/locale/fr/"],
   ["locale",   "quicktext", "hu-HU",  "chrome/locale/hu-HU/"]
-);
+]);
 ```
 The `overlay` and `style` entries are not handled here but in the `registerWindow()` section introduced below. 
 
@@ -156,7 +156,7 @@ This re-adds an entry for your add-on to the add-on options menu. The icon defin
 
 ```
 "icons": {
-    "16": "content/skin/icon16.png"
+    "16": "content/skin/icon16.png",
     "32": "content/skin/icon32.png"
   }
 ```
