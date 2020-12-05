@@ -60,7 +60,7 @@ There are two different concepts for loading additional Javascript files:
 ```
   Services.scriptloader.loadSubScript("chrome://path/file.js", window, "UTF-8");
 ```
-This will load your JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object. Do not add your functions and members directly to the window scope as that could interfere with other add-ons. Most add-ons already obey this rule.  
+This will break out of your protected add-on scope and load the JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object. Do not add your functions and members directly to the window scope as that could interfere with other add-ons. Most add-ons already obey this rule.  
 
 By loading your JavaScript directly into the window scope, you probably do not have to adjust your XUL or your JavaScript code to get it running using the WindowListener API. However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
 
