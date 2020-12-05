@@ -36,9 +36,9 @@ function onUnload(deactivatedWhileWindowOpen) {
 
 You do not need to define any event listeners to trigger function calls after the window has been loaded or unloaded, simply place your calls in `onLoad` and/or `onUnload`.
 
-## The Add-on Scope
+## Scope of registered scripts 
 
-The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent naming collisions between different add-ons. This effectively creates a protected scope for your add-on.
+The WindowListener API is _not_ loading the registered script directly into the global window scope of the opened window, but into a unique wrapper object to prevent collisions between different add-ons. This effectively creates a protected scope for your add-on.
 
 The following global objects are available in your add-on scope:
 
@@ -52,21 +52,17 @@ The following global objects are available in your add-on scope:
 
 ## Loading Additional JavaScript Files
 
-Use `Services.scriptloader.loadSubScript` to load additional JavaScript files. Any file-scope code in each of the loaded scripts will be executed immediately and any object defined in one of the loaded JavaScript files will be available to JavaScript files loaded later.
-
-The registered JavaScript file will be loaded and executed just before its `onLoad` function is being called, so it does not really matter if you have dedicated init functions which you call in `onLoad`, or if initialization occurs by file-scope code of additionally loaded JavaScript files.
+Use `Services.scriptloader.loadSubScript` to load additional JavaScript files. Any file-scope code in each of the loaded scripts will be executed immediately.
 
 There are two different concepts for loading additional Javascript files:
 
-**Load your JavaScript into the `window` object:**
+**Load your JavaScript into the global `window` object:**
 ```
   Services.scriptloader.loadSubScript("chrome://path/file.js", window, "UTF-8");
 ```
-This will load your JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object. Do not add all your functions and members directly to the window scope. Most add-ons already obey this rule. By loading your JavaScript directly into the window scope, you probably do not have to adjust your XUL or your JavaScript code to get it running using the WindowListener API.
+This will load your JavaScript code into the global window object, like it was done by the legacy overlay loader of Thunderbird 68. You must make sure to encapsulate all your code into a custom object. Do not add your functions and members directly to the window scope as that could interfere with other add-ons. Most add-ons already obey this rule.  
 
-However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
-
-_You are not allowed to add the `WL` object directly to the window scope. This will be checked for during review. The `WL` object allows access to your local storage and other sensitive information that should not be made available to other add-ons by injecting it into the window scope._
+By loading your JavaScript directly into the window scope, you probably do not have to adjust your XUL or your JavaScript code to get it running using the WindowListener API. However, you will not be able to access your loaded JavaScript directly from withing the `onLoad` and `onUnload` functions, as the registered JavaScript file is running inside your protected add-on scope. To access your functions loaded into the window scope, you need to prepend `window.` to your function calls in `onLoad` and `onUnload`.
 
 **Load your JavaScript into your protected add-on scope:**
 ```
