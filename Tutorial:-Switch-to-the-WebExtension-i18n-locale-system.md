@@ -46,13 +46,13 @@ WL.injectElements(`
     oncommand="Quicktext.onSelectIcon();"/>`);
 ```
 
-Replace your legacy locale entities by standard i18n locale strings, which look like `__MSG_<message-name>__` as done in the example shown above. The `WL.injectElements` method will replace such i18n locale strings by their i18n values.
+Replace your legacy locale entities by standard i18n locale strings, which look like `__MSG_<message-name>__` as done in the example shown above. The `WL.injectElements()` method will replace such i18n locale strings by their i18n values.
 
 **Note:** _The automatic localization feature was added to the [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) in version 1.23._
 
 ## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript
 
-JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage` to lookup i18n locale strings:
+JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage()` to lookup i18n locale strings:
 
 ```
 var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
@@ -62,7 +62,7 @@ let localized = extension.localeData.localizeMessage("a_locale_identifier");
 
 ## Automatically replace i18n locale strings in XUL documents
 
-As shown in a previous section, standard i18n locale strings in XUL fragments which are injected into Thunderbird using the `WL.injectElements` method, are automatically replaced, before the XUL is actually injected. For this to work for XUL documents, which are opened via `window.openDialog` and friends, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n):
+As shown in a previous section, standard i18n locale strings in XUL fragments which are injected into Thunderbird using the `WL.injectElements()` method, are automatically replaced, before the XUL is actually injected. For this to work for XUL documents, which are opened via `window.openDialog()` and friends, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n):
 
 ```
 Services.scriptloader.loadSubScript("chrome://path/to/i18n.js", this, "UTF-8");
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
 }, { once: true });
 ```
 
-Note the optional parameter to `i18n.updateDocument`, specifying your `extension` object. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+Note the optional parameter to `i18n.updateDocument()`, specifying your `extension` object. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
 
 ## Automatically replace i18n locale strings in standard WebExtension HTML
 
