@@ -21,7 +21,7 @@ This will merge any string defined in your legacy `DTD` and `properties` locale 
 
 ## Replace usage of `DTD` files in XUL fragments injected by the WindowListener API
 
-The `injectElements` function of the WindowListener API supports DTD files as follows:
+The `injectElements()` function of the WindowListener API supports DTD files as follows:
 
 ```
 WL.injectElements(`
@@ -34,7 +34,7 @@ WL.injectElements(`
  ["chrome://quicktext/locale/overlay.dtd"]);
 ```
 
-After you have converted your legacy locale files to i18n JSON, you can be remove the DTD file parameter and adjust the locale string syntax:
+After you have converted your legacy locale files to i18n JSON, you can be remove the DTD file parameter and adjust the syntax of the locale string placeholders:
 
 ```
 WL.injectElements(`
