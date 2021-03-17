@@ -34,7 +34,7 @@ WL.injectElements(`
  ["chrome://quicktext/locale/overlay.dtd"]);
 ```
 
-After you have converted your legacy locale files to i18n JSON, you can be remove the DTD file parameter and adjust the syntax of the locale string placeholders:
+After you have converted your legacy locale files to i18n JSON, you can be remove the DTD file parameter:
 
 ```
 WL.injectElements(`
