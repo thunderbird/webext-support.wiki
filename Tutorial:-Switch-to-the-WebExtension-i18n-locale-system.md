@@ -19,7 +19,7 @@ This will merge any string defined in your legacy `DTD` and `properties` locale 
 
 **Note:** _If you are not able to set up a Python environment on your system, [send me](mailto:john@thunderbird.net) a link to your add-on and I will convert the files for you._
 
-## Replace usage of `DTD` files in XUL snippets injected by the WindowListener API
+## Replace usage of `DTD` files in XUL fragments injected by the WindowListener API
 
 The `injectElements` function of the WindowListener API supports DTD files as follows:
 
