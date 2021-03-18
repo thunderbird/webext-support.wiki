@@ -17,3 +17,4 @@
 **[Further Add-On Update Tutorials](https://github.com/thundernest/addon-developer-support/issues/37)**
 
 * [Switch to the WebExtension i18n locale system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Switch-to-the-WebExtension-i18n-locale-system)
+* [Convert add on parts individually by using a messaging system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Convert-add-on-parts-individually-by-using-a-messaging-system)
