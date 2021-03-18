@@ -45,11 +45,9 @@ The listener in the background page needs to handle the request:
 ```
 messenger.WindowListener.onNotifyBackground.addListener(async (info) => {
   switch (info.command) {
-    ...
     case "getPlatformInfo":
       return await messenger.runtime.getPlatformInfo();
       break;
-    ...
   }
 });
 ```
