@@ -46,7 +46,6 @@ The following global objects are available in your add-on scope:
 * `document`: An alias for `window.document`.
 * `WL`: An object which holds a few helper objects and functions:
    * `extension`: The `extension` object of your add-on. It is partially covered in the [MailExtension API documentation](https://thunderbird-webextensions.readthedocs.io/en/latest/how-to/experiments.html#using-folder-and-message-types) and provides access to a lot of helpful methods to interact with MailExtension APIs, such as `messageManager`, `folderManager`, `windowManager`, `tabManager` and `localeData`. You probably do not need it in your first conversion step.
-  * `messenger`: A reference to the main MailExtension/WebExtension object. In Firefox this is called `browser` and in Google Chrome it is called `chrome`. It provides access to the [MailExtension/WebExtension APIs](https://thunderbird-webextensions.readthedocs.io/en/latest/index.html), like `messenger.storage.*`. You probably do not need it in your first conversion step.
   * `injectCSS(path)`: Inject a CSS file into the window. The CSS will be removed automatically on window unload. The function will inject (and return a reference to) a `<html:link rel="stylesheet" href="..." />` object.
   * `injectElements(xulString, arrayOfDtdFiles)`: Inject a XUL fragment generated from the provided XUL string containing one or more XUL elements into the window. The position attributes `insertbefore` and `insertafter` are supported. All added elements will be removed automatically on window unload.
 
