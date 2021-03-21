@@ -8,6 +8,8 @@ The concept is as follows:
 
 ![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
 
+This allows to move code segments from scripts loaded by the WindowListener API into the WebExtension background script without the need to change everything at once.
+
 To be able to use this messaging concept, update your [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) to at least v1.45 and include the [notifyTools.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) in the privileged scripts which should send or receive notifications.
 
 This concept is similar to [runtime.sendMessage()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage) and the [runtime.onMessage](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage) event for sending messages between different parts of the WebExtension.
@@ -54,4 +56,6 @@ messenger.WindowListener.onNotifyBackground.addListener(async (info) => {
 });
 ```
 
-This allows to move code segments from scripts loaded by the WindowListener API into the WebExtension background script without the need to change everything at once.
+### Keeping all state information in the background page
+
+Since now all areas of the add-on can access information stored in the background page, any state information can be moved into the background page. This will make it easier to get migrate from legacy JSM and their shared scope.
