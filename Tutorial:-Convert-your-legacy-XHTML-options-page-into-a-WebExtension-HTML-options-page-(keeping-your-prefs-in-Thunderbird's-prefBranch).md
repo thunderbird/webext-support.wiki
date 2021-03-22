@@ -54,7 +54,7 @@ Example conversion step: [Step 3 of the conversion of the CategoryManager add-on
 
 This needs to be done by hand. You have to redesign your options dialog using standard HTML/CSS and Javascript. Most XUL input elements can be replaced by [HTML `input` elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Input), like `<input type="text">`. 
 
-To automatically handle load and save of all preferences found in the options page, call `preferences.load()` during load of the WebExtension HTML options page as before. The `notifyUtils.js` script is no longer needed.
+To automatically handle loading and saving of all preferences found in the options page, call `preferences.load()` during load of the WebExtension HTML options page as before. The `notifyUtils.js` script is no longer needed.
 
 To register the new options page, add an `options_ui`entry to your `manifest.json` file:
 
