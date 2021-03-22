@@ -2,7 +2,7 @@ This tutorial is based on a messaging approach. Preferences are no longer access
 
 After converting multiple add-ons, it became evident, that this approach is the most flexible one:
 * Developers can continue to use the prefBranch and do not have to change all preference calls in the add-on just to convert the legacy XHTML options page into a WebExtenions HTML options page (this tutorial).
-* Developers can replace direct preference calls in their add-on code step by step by messaging requests (wrapped in easy to use `getPref()` and `setPref()` functions).
+* Developers can replace direct preference calls in their add-on code step-by-step by messaging requests (wrapped in easy to use `getPref()` and `setPref()` functions).
 * Once all preference calls have been replaced by background messaging, developers can replace the prefBranch preference handler by the local storage preference handler to migrate away from the legacy pref system.
 * Messaging is future proof and is not affected by fission (a.k.s e10s or electrolysis) enabled in Thunderbird 86 Beta.
 
