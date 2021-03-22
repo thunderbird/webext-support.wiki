@@ -1,4 +1,4 @@
-This tutorial is based on a messaging approach. Preferences are no longer accessed directly, but a `getPref` or `setPref` request is sent to the WebExtension background page, which processes the request and returns a value. For the requests send to the background page it does not matter which storage back-end is actually used, as long as the loaded preference handler is able to successfully process the requests. We currently provide the legacy prefBranch handler and the WebExtension local storage handler.
+This tutorial is based on a messaging approach. Preferences are no longer accessed directly, but a `getPref` or `setPref` request is sent to the WebExtension background page, which processes the request and returns a value. For the requests send to the background page it does not matter which storage back-end is actually used, as long as the loaded preference handler is able to successfully process the requests. We currently provide a [legacy prefBranch handler](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences/backgroundHandler) and a [WebExtension local storage handler](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences/backgroundHandler).
 
 After converting multiple add-ons, it became evident, that this approach is the most flexible one:
 * Developers can continue to use the prefBranch and do not have to change all preference calls in the add-on just to convert the legacy XHTML options page into a WebExtenions HTML options page (this tutorial).
@@ -78,4 +78,4 @@ Example conversion step: [Step 5 of the conversion of the CategoryManager add-on
 
 This will be covered in the next tutorial:
 * Replace all remaining calls to Thunderbird's prefBranch by `preferences.getPref()` and `preferences.setPref()` to send all of them to the preference handler in your background page.
-* Replace `prefBranchHandler.js` by `localStorageHandler.js` to switch your pref storage back-end.
+* Replace `prefBranchHandler.js` by `localStorageHandler.js` to switch your preference storage back-end.
