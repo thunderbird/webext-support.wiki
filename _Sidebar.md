@@ -18,3 +18,4 @@
 
 * [Switch to the WebExtension i18n locale system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Switch-to-the-WebExtension-i18n-locale-system)
 * [Convert add on parts individually by using a messaging system](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Convert-add-on-parts-individually-by-using-a-messaging-system)
+* [Convert your legacy XHTML options page into a WebExtension HTML options page (keeping your preferences in Thunderbird's prefBranch for now)](https://github.com/thundernest/addon-developer-support/wiki/Tutorial:-Convert-your-legacy-XHTML-options-page-into-a-WebExtension-HTML-options-page-(keeping-your-prefs-in-Thunderbird's-prefBranch))
