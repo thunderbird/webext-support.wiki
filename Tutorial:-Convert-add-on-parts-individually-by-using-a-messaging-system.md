@@ -58,4 +58,4 @@ messenger.WindowListener.onNotifyBackground.addListener(async (info) => {
 
 ### Keeping all state information in the background page
 
-Since now all areas of the add-on can access information stored in the background page, any state information can be moved into the background page. This will make it easier to get migrate away from legacy JSM (and their shared scope).
+Since now all areas of the add-on can access information stored in the background page, any state information can be moved into the background page. This will make it easier to migrate away from legacy JSM (and their shared scope).
