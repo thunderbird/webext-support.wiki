@@ -7,7 +7,7 @@ The concept for Experiment-to-Background notifications is as follows:
 * only elements related to that single call have to be converted in this step, for example converting the page loaded by `window.open()` from XUL/XHTML to HTML
 
 NotifyTools also support Background-to-Experiment notifications:
-* a WebExtension listener (for example messenger.commands.onCommand) is notifying a privileged Experiment script to execute an action
+* a WebExtension listener (for example `messenger.commands.onCommand`) is notifying a privileged Experiment script to execute an action
 * once all actions related to that function call are finished, the notification listener in the Experiment returns to the WebExtension background page 
 
 The Background-to-Experiment notification allows executing code which has not yet been cleanly carved out of the WindowListener blob into its own dedicated Experiment (which could be called from the WebExtension background page directly).
