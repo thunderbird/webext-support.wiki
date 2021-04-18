@@ -69,8 +69,8 @@ var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionPa
 let extension = ExtensionParent.GlobalManager.getExtension(<your-add-on-id>);
 
 // Provide a relative path to i18.js from the root of your extension.
-let scriptPath = extension.rootURI.resolve("path/to/i18n.js");
-Services.scriptloader.loadSubScript(scriptPath , this, "UTF-8");
+let i18nScriptPath = extension.rootURI.resolve("path/to/i18n.js");
+Services.scriptloader.loadSubScript(i18nScriptPath, this, "UTF-8");
 
 document.addEventListener('DOMContentLoaded', () => {
   i18n.updateDocument({extension});
