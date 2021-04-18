@@ -60,29 +60,30 @@ let extension = ExtensionParent.GlobalManager.getExtension(<your-add-on-id>);
 let localized = extension.localeData.localizeMessage("a_locale_identifier");
 ```
 
-## Automatically replace i18n locale strings in XUL documents
+## Automatically replace i18n locale strings in XHTML documents
 
-As shown in a previous section, standard i18n locale strings in XUL fragments which are injected into Thunderbird using the `WL.injectElements()` method, are automatically replaced, before the XUL is actually injected. For this to work for XUL documents, which are opened via `window.openDialog()` and friends, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n):
-
-```
-Services.scriptloader.loadSubScript("chrome://path/to/i18n.js", this, "UTF-8");
-```
-
-and execute `i18n.updateDocument()` in a `DOMContentLoaded` event listener:
+To replace standard i18n locale string in XHTML pages, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument()` in a `DOMContentLoaded` event listener:
 
 ```
+var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
+let extension = ExtensionParent.GlobalManager.getExtension(<your-add-on-id>);
+
+// Provide a relative path to i18.js from the root of your extension.
+let scriptPath = extension.rootURI.resolve("path/to/i18n.js");
+Services.scriptloader.loadSubScript(scriptPath , this, "UTF-8");
+
 document.addEventListener('DOMContentLoaded', () => {
-  var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
-  let extension = ExtensionParent.GlobalManager.getExtension(<your-add-on-id>);  
   i18n.updateDocument({extension});
 }, { once: true });
 ```
 
-Note the optional parameter to `i18n.updateDocument()`, specifying your `extension` object. More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
+Note the optional parameter to `i18n.updateDocument()` specifying your `extension` object. 
+
+More details and usage instructions for the `i18n.js` script can be found in the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n).
 
 ## Automatically replace i18n locale strings in standard WebExtension HTML
 
-To replace standard i18n locale string in HTML WebExtension pages, like option pages or browser action pages, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) and execute `i18n.updateDocument()` in a `DOMContentLoaded` event listener:
+To replace standard i18n locale string in HTML WebExtension pages, like option pages or browser action pages, include the `i18n.js` script provided by the [addon-developer-support-repository](https://github.com/thundernest/addon-developer-support/tree/master/scripts/i18n) via an HTML `<script>` tag and execute `i18n.updateDocument()` in a `DOMContentLoaded` event listener:
 
 ```
 document.addEventListener('DOMContentLoaded', () => {
