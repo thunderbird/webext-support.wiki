@@ -52,7 +52,7 @@ Replace your legacy locale entities by standard i18n locale strings, which look 
 
 ## Replace usage of `nsIStringBundle` and `properties` locale files in legacy JavaScript
 
-JavaScript code loaded by the WindowListener or BootstrapLoader API (or any other WebExtension Experiment), has access to the `extension` object. That object provides `extension.localeData.localizeMessage()` to lookup i18n locale strings:
+JavaScript code loaded by an Experiment API has access to the `extension` object. That object provides `extension.localeData.localizeMessage()` to lookup i18n locale strings:
 
 ```
 var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
