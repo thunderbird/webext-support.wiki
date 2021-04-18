@@ -11,10 +11,10 @@ After converting multiple add-ons, it became evident, that this approach is the 
 ## Get the required files from the addon-developer-support repository
 
 Check the following requirements:
- * [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) (minimum v1.46)
+ * [NotifyTools API](https://github.com/thundernest/addon-developer-support/tree/master/auxiliary-apis/NotifyTools)
+ * [notifyTools.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) (minimum v1.3)
  * [LegacyPrefs API](https://github.com/thundernest/addon-developer-support/tree/master/auxiliary-apis/LegacyPrefs) (minimum v1.7)
  * [preferences.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences) (minimum v2.1)
- * [notifyTools.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) (minimum v1.3)
  * [prefBranchHandler.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/preferences/backgroundHandler) (minimum v1.0)
 
    &nbsp;
