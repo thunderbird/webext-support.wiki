@@ -14,9 +14,9 @@ The Background-to-Experiment notification allows executing code which has not ye
 
 ![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
 
-This allows to move code segments from scripts loaded by the WindowListener API into the WebExtension background script without the need to change everything at once.
+This allows to move code segments from scripts loaded by an Experiment API into the WebExtension background script without the need to change everything at once.
 
-To be able to use this messaging concept, update your [WindowListener API](https://github.com/thundernest/addon-developer-support/tree/master/wrapper-apis/WindowListener) to at least v1.45 and include the [notifyTools.js](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) in the privileged scripts which should send or receive notifications.
+To be able to use this messaging concept, add the [NotifyTools API](https://github.com/thundernest/addon-developer-support/tree/master/auxiliary-apis/NotifyTools) to your add-on and include the [notifyTools.js script](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) in the privileged scripts which should send or receive notifications.
 
 This concept is similar to [runtime.sendMessage()](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage) and the [runtime.onMessage](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage) event for sending messages between different parts of the WebExtension.
 
@@ -33,7 +33,7 @@ notifyTools.notifyBackground({command: "openOptions"})
 The `onNotifyBackground` event listener in the background page needs to handle that request:
 
 ```
-messenger.WindowListener.onNotifyBackground.addListener(async (info) => {
+messenger.NotifyTools.onNotifyBackground.addListener(async (info) => {
   switch (info.command) {
     case "openOptions":
       messenger.runtime.openOptionsPage();
@@ -53,7 +53,7 @@ let plattformInfo = notifyTools.notifyBackground({command: "getPlatformInfo"})
 The listener in the background page needs to handle the request:
 
 ```
-messenger.WindowListener.onNotifyBackground.addListener(async (info) => {
+messenger.NotifyTools.onNotifyBackground.addListener(async (info) => {
   switch (info.command) {
     case "getPlatformInfo":
       return await messenger.runtime.getPlatformInfo();
