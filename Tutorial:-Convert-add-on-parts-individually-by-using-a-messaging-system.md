@@ -3,7 +3,7 @@ In a first conversion step, many add-on developers have converted their legacy a
 * use built-in WebExtension APIs instead of calling core APIs
 * carve out dedicated Experiments for functionality not yet provided by WebExtension APIs
 
-Using WebExtension APIs instead of core APIs will reduces add-on code complexity and maintenance, as those WebExtension APIs are updated by the Thunderbird team. Shaping out dedicated Experiments (and [sharing them](https://developer.thunderbird.net/add-ons/mailextensions#sharing-experiment-apis)) reduces maintenance as well and helps the Thunderbird team to learn what APIs are missing.
+Using WebExtension APIs instead of core APIs will reduces add-on code complexity and maintenance, as those WebExtension APIs are updated by the Thunderbird team. Carving out dedicated Experiments (and [sharing them](https://developer.thunderbird.net/add-ons/mailextensions#sharing-experiment-apis)) reduces maintenance as well and helps the Thunderbird team to learn what APIs are missing.
 
 ### Introducing the NotifyTools
 
