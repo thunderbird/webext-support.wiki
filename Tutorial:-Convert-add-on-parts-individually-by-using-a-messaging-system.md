@@ -1,4 +1,4 @@
-In a first conversion step, many add-on developers have converted their legacy add-on into a MailExtension by stuffing the entire logic of the add-on into a "blob" Experiment. The next conversion steps are:
+In a first conversion step, many add-on developers have converted their legacy add-on into a MailExtension by stuffing the entire code of the add-on into a "blob" Experiment. The next conversion steps are:
 
 * use built-in WebExtension APIs instead of calling core APIs
 * carve out dedicated Experiments for functionality not yet provided by WebExtension APIs
