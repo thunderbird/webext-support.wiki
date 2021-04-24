@@ -21,8 +21,6 @@ NotifyTools also support Background-to-Experiment notifications:
 * a WebExtension listener (for example `messenger.commands.onCommand`) is notifying a privileged Experiment script to execute an action
 * once all actions related to that function call are finished, the notification listener in the Experiment returns to the WebExtension background page 
 
-The Background-to-Experiment notification allows executing code which has not yet been cleanly carved out of the Experiment "blob" into its own dedicated Experiment (which could be called from the WebExtension background page directly).
-
 ## Using the NotifyTools
 
 To be able to use this messaging concept, add the [NotifyTools API](https://github.com/thundernest/addon-developer-support/tree/master/auxiliary-apis/NotifyTools) to your add-on and include the [notifyTools.js script](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) in the privileged scripts which should send or receive notifications.
