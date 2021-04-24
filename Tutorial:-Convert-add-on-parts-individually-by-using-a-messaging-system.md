@@ -7,7 +7,7 @@ Using WebExtension APIs instead of core APIs will reduces add-on code complexity
 
 ### Introducing the NotifyTools
 
-We developed the NotifyTools to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtensions background page. 
+We developed the NotifyTools to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtension's background page. 
 
 ![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
 
