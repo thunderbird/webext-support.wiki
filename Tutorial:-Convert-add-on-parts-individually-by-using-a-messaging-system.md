@@ -9,6 +9,8 @@ Using WebExtension APIs instead of core APIs will reduces add-on code complexity
 
 We developed the NotifyTools to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtensions background page. 
 
+![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
+
 The Experiment-to-Background notification concept of the NotifyTools is as follows:
 * a legacy function call inside a privileged Experiment script is replaced by a notification to the WebExtension background page, for example `window.open()`
 * the registered notification listener in the background page can execute a WebExtension API call, for example `messenger.windows.create()`
@@ -21,9 +23,7 @@ NotifyTools also support Background-to-Experiment notifications:
 
 The Background-to-Experiment notification allows executing code which has not yet been cleanly carved out of the Experiment "blob" into its own dedicated Experiment (which could be called from the WebExtension background page directly).
 
-![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
-
-This allows to move code segments from scripts loaded by an Experiment API into the WebExtension background script without the need to change everything at once.
+## Using the NotifyTools
 
 To be able to use this messaging concept, add the [NotifyTools API](https://github.com/thundernest/addon-developer-support/tree/master/auxiliary-apis/NotifyTools) to your add-on and include the [notifyTools.js script](https://github.com/thundernest/addon-developer-support/tree/master/scripts/notifyTools) in the privileged scripts which should send or receive notifications.
 
