@@ -51,10 +51,10 @@ messenger.NotifyTools.onNotifyBackground.addListener(async (info) => {
 
 ### Requesting a value from a WebExtension API
 
-The `notifyTools.notifyBackground()` method can also return values. You can pipe WebExtension API request through a notification as follows:
+The `notifyTools.notifyBackground()` method can also return a Promise for a value. You can pipe WebExtension API request through a notification as follows:
 
 ```
-let platformInfo = notifyTools.notifyBackground({command: "getPlatformInfo"})
+let platformInfo = await notifyTools.notifyBackground({command: "getPlatformInfo"})
 ```
 
 The listener in the background page needs to handle the request:
