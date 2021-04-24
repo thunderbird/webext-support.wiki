@@ -5,7 +5,9 @@ In a first conversion step, many add-on developers have converted their legacy a
 
 Using WebExtension APIs instead of core APIs will reduces add-on code complexity and maintenance, as those WebExtension APIs are updated by the Thunderbird team. Shaping out dedicated Experiments (and [sharing them](https://developer.thunderbird.net/add-ons/mailextensions#sharing-experiment-apis)) reduces maintenance as well and helps the Thunderbird team to learn what APIs are missing.
 
-We developed the NotifyTools introduced in this document to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtensions background page. 
+### Introducing the NotifyTools
+
+We developed the NotifyTools to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtensions background page. 
 
 The Experiment-to-Background notification concept of the NotifyTools is as follows:
 * a legacy function call inside a privileged Experiment script is replaced by a notification to the WebExtension background page, for example `window.open()`
