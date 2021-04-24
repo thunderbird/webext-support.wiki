@@ -1,6 +1,13 @@
-After accompanying many developers through the conversion process, we realized that the simplest strategy is to use a messaging system between the WebExtension background page and privileged scripts executed by the WindowListener API.
+In a first conversion step, many add-on developers have converted their legacy add-on into a MailExtension by stuffing the entire logic of the add-on into a "blob" Experiment. The next conversion steps are:
 
-The concept for Experiment-to-Background notifications is as follows:
+* use built-in WebExtension APIs instead of calling core APIs
+* carve out dedicated Experiments for functionality not yet provided by WebExtension APIs
+
+Using WebExtension APIs instead of core APIs will reduces add-on code complexity and maintenance, as those WebExtension APIs are updated by the Thunderbird team. Shaping out dedicated Experiments (and [sharing them](https://developer.thunderbird.net/add-ons/mailextensions#sharing-experiment-apis)) reduces maintenance as well and helps the Thunderbird team to learn what APIs are missing.
+
+We developed the NotifyTools introduced in this document to simplify the process of breaking out of such a "blob" Experiment by establishing a messaging system between Experiment code and the WebExtensions background page. 
+
+The Experiment-to-Background notification concept of the NotifyTools is as follows:
 * a legacy function call inside a privileged Experiment script is replaced by a notification to the WebExtension background page, for example `window.open()`
 * the registered notification listener in the background page can execute a WebExtension API call, for example `messenger.windows.create()`
 * once all actions related to that function call are finished, the notification listener in the WebExtension background page returns and the privileged Experiment script continues to run
@@ -10,7 +17,7 @@ NotifyTools also support Background-to-Experiment notifications:
 * a WebExtension listener (for example `messenger.commands.onCommand`) is notifying a privileged Experiment script to execute an action
 * once all actions related to that function call are finished, the notification listener in the Experiment returns to the WebExtension background page 
 
-The Background-to-Experiment notification allows executing code which has not yet been cleanly carved out of the WindowListener blob into its own dedicated Experiment (which could be called from the WebExtension background page directly).
+The Background-to-Experiment notification allows executing code which has not yet been cleanly carved out of the Experiment "blob" into its own dedicated Experiment (which could be called from the WebExtension background page directly).
 
 ![](https://user-images.githubusercontent.com/5830621/111921572-90db8d80-8a95-11eb-8673-4e1370d49e4b.png)
 
