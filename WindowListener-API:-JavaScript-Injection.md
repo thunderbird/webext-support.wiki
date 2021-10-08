@@ -1,4 +1,4 @@
-The WindowListener API will load the registered JavaScript file into the given window and it will have access to all core Thunderbird APIs, the same as it was possible for legacy extensions. The WindowListener API expects that these JavaScript files implement at least the following two functions:
+The WindowListener API will load the registered JavaScript file and it will have access to all core Thunderbird APIs, the same as it was possible for legacy extensions. The WindowListener API expects that these JavaScript files implement at least the following two functions:
 * `onLoad(activatedWhileWindowOpen)`
 * `onUnload(deactivatedWhileWindowOpen)`
 
